@@ -2,8 +2,8 @@ module Api
   module V1
     class HealthController < ApplicationController
       def show
-        postgres_ok = ActiveRecord::Base.connection.active?
-        redis_ok = REDIS.ping == "PONG"
+        postgres_ok = postgres_available?
+        redis_ok = redis_available?
 
         render json: {
           status: postgres_ok && redis_ok ? "ok" : "degraded",
@@ -12,6 +12,21 @@ module Api
           redis: redis_ok,
           time: Time.current
         }
+      end
+
+      private
+
+      def postgres_available?
+        ActiveRecord::Base.connection.execute("SELECT 1")
+        true
+      rescue StandardError
+        false
+      end
+
+      def redis_available?
+        REDIS.ping == "PONG"
+      rescue StandardError
+        false
       end
     end
   end

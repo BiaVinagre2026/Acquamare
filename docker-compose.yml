@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: acquamare
       POSTGRES_PASSWORD: acquamare
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -18,7 +18,7 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - "6380:6379"
     volumes:
       - redis_data:/data
     healthcheck:
@@ -41,7 +41,6 @@ services:
       - "3010:3000"
     volumes:
       - ./backend:/rails
-      - bundle_cache:/usr/local/bundle
     depends_on:
       postgres:
         condition: service_healthy
@@ -65,5 +64,4 @@ services:
 volumes:
   postgres_data:
   redis_data:
-  bundle_cache:
   frontend_node_modules:

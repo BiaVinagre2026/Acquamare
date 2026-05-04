@@ -10,7 +10,7 @@ COPY Gemfile Gemfile.lock* ./
 RUN bundle install
 
 COPY . .
-RUN chmod +x bin/docker-entrypoint
+RUN chmod +x bin/docker-entrypoint bin/rails
 
 EXPOSE 3000
 
