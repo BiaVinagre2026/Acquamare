@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Acquamare — moda praia feita por mulheres, para mulheres. Há 30 verões desenhando a elegância da praia brasileira.">
+<title>Acquamare · 30 verões</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,200..900,0..100,0..1;1,9..144,200..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+  /* ========= RESET & BASE ========= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+
+  /* ========= TOKENS ========= */
+  :root {
+    --ink:        #0E2A3A;
+    --ink-soft:   #2B4654;
+    --cream:      #F4EBD9;
+    --cream-2:    #EADDBF;
+    --sand:       #D8C4A4;
+    --coral:      #C25A3C;
+    --coral-soft: #E68968;
+    --seafoam:    #9EC5C0;
+    --gold:       #B89762;
+    --white-warm: #FAF5EA;
+    --shadow-soft: 0 30px 60px -20px rgba(14, 42, 58, 0.15);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-slow: cubic-bezier(0.65, 0.05, 0.36, 1);
+
+    --container: min(1440px, 100% - 48px);
+    --container-narrow: min(1180px, 100% - 48px);
+
+    --display: 'Fraunces', 'Times New Roman', serif;
+    --sans: 'Instrument Sans', sans-serif;
+  }
+
+  /* ========= TYPOGRAPHY ========= */
+  .display {
+    font-family: var(--display);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+  }
+  .display-italic {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+  }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .eyebrow-gold { color: var(--gold); }
+
+  /* ========= ANNOUNCEMENT ========= */
+  .announcement {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    overflow: hidden;
+    position: relative;
+    z-index: 110;
+  }
+  .announcement-track {
+    display: inline-flex;
+    gap: 60px;
+    animation: marquee 40s linear infinite;
+    white-space: nowrap;
+  }
+  .announcement-track span::after {
+    content: "✶";
+    margin-left: 60px;
+    color: var(--coral-soft);
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  /* ========= HEADER ========= */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(14, 42, 58, 0.08);
+    transition: background 0.4s var(--ease);
+  }
+  .nav-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .nav-left, .nav-right {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .nav-right { justify-content: flex-end; }
+  .nav-left a, .nav-right a { position: relative; padding-bottom: 3px; }
+  .nav-left a::after, .nav-right a::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 100%;
+    bottom: 0;
+    height: 1px;
+    background: var(--ink);
+    transition: right 0.4s var(--ease);
+  }
+  .nav-left a:hover::after, .nav-right a:hover::after { right: 0; }
+
+  .logo {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 32px;
+    letter-spacing: 0.02em;
+    text-align: center;
+    line-height: 1;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .logo small {
+    display: block;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    margin-top: 4px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  .nav-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .icon-btn {
+    width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    transition: background 0.3s var(--ease);
+  }
+  .icon-btn:hover { background: var(--cream-2); }
+  .icon-btn svg { width: 18px; height: 18px; stroke: var(--ink); }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    transition: all 0.4s var(--ease);
+  }
+  .wa-btn:hover { background: var(--coral); transform: translateY(-1px); }
+  .wa-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+  .hamburger { display: none; }
+
+  /* ========= HERO ========= */
+  .hero {
+    position: relative;
+    height: 92vh;
+    min-height: 640px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2a6176 0%, #4a8a9c 45%, #d4a684 100%);
+    animation: slowZoom 18s ease-out infinite alternate;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1523295068005-6b1c24a44fac?w=1800&q=85&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center 30%;
+    opacity: 0.85;
+    mix-blend-mode: normal;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14,42,58,0.15) 0%, rgba(14,42,58,0.05) 40%, rgba(14,42,58,0.6) 100%);
+  }
+  @keyframes slowZoom {
+    from { transform: scale(1); }
+    to   { transform: scale(1.08); }
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 0 48px 80px;
+    max-width: 1600px;
+    margin: 0 auto;
+    color: var(--cream);
+  }
+  .hero-eyebrow {
+    color: var(--cream);
+    opacity: 0.85;
+    margin-bottom: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--cream);
+    opacity: 0.5;
+  }
+  .hero-title {
+    font-size: clamp(56px, 10vw, 170px);
+    color: var(--cream);
+    margin-bottom: 28px;
+    max-width: 960px;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    color: var(--coral-soft);
+  }
+  .hero-sub {
+    max-width: 520px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--cream);
+    opacity: 0.9;
+    margin-bottom: 36px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.4s var(--ease);
+    border-radius: 999px;
+  }
+  .btn-primary {
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .btn-primary:hover { background: var(--coral); color: var(--cream); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid rgba(244,235,217,0.5);
+    color: var(--cream);
+  }
+  .btn-ghost:hover { border-color: var(--cream); background: rgba(244,235,217,0.08); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    right: 48px;
+    z-index: 3;
+    color: var(--cream);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    opacity: 0.6;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 50px;
+    background: var(--cream);
+    margin: 12px auto 0;
+    animation: scrollLine 2.2s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(0.3); opacity: 0.3; }
+    50%      { transform: scaleY(1);   opacity: 0.8; }
+  }
+
+  /* ========= HERITAGE STRIP — "30 verões" ========= */
+  .heritage {
+    padding: 140px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .heritage-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .heritage-big {
+    font-size: clamp(140px, 22vw, 340px);
+    font-family: var(--display);
+    font-weight: 200;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    position: relative;
+  }
+  .heritage-big span {
+    display: block;
+    font-size: 0.2em;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-top: 28px;
+  }
+  .heritage-big::after {
+    content: '✦';
+    position: absolute;
+    top: 10%;
+    right: -20px;
+    font-size: 0.18em;
+    color: var(--coral);
+  }
+  .heritage-text {
+    max-width: 460px;
+  }
+  .heritage-text h2 {
+    font-size: clamp(30px, 3vw, 44px);
+    margin-bottom: 24px;
+    font-weight: 300;
+    line-height: 1.15;
+  }
+  .heritage-text p {
+    margin-bottom: 20px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .heritage-sign {
+    margin-top: 36px;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--coral);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+
+  /* ========= SECTION: COLEÇÃO DESTAQUE ========= */
+  .collection {
+    padding: 80px 0 140px;
+    background: var(--cream-2);
+    position: relative;
+  }
+  .section-head {
+    max-width: var(--container);
+    margin: 0 auto 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .section-head h3 {
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 300;
+    font-family: var(--display);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .section-head h3 em {
+    font-style: italic;
+    color: var(--coral);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .section-head .link-more {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .collection-grid {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    gap: 24px;
+    min-height: 800px;
+  }
+  .col-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--sand);
+    transition: transform 0.6s var(--ease-slow);
+  }
+  .col-card:hover { transform: translateY(-4px); }
+  .col-card-large { grid-row: span 2; }
+  .col-card-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.2s var(--ease-slow);
+  }
+  .col-card:hover .col-card-img { transform: scale(1.06); }
+
+  /* Image backgrounds using Unsplash beach/fashion photos */
+  .img-1 { background-image: url('https://images.unsplash.com/photo-1583846112692-21cc7d72ce43?w=1200&q=80&auto=format&fit=crop'); background-color: #b8a589; }
+  .img-2 { background-image: url('https://images.unsplash.com/photo-1552057426-9b7f8b0715c4?w=900&q=80&auto=format&fit=crop'); background-color: #c4a084; }
+  .img-3 { background-image: url('https://images.unsplash.com/photo-1564257577-28e6e8bc8ef9?w=900&q=80&auto=format&fit=crop'); background-color: #d4b8a0; }
+  .img-4 { background-image: url('https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=900&q=80&auto=format&fit=crop'); background-color: #ae8c6e; }
+  .img-5 { background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=80&auto=format&fit=crop'); background-color: #b8a589; }
+  .img-6 { background-image: url('https://images.unsplash.com/photo-1570976447640-ac859083963f?w=900&q=80&auto=format&fit=crop'); background-color: #c4a084; }
+
+  .col-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(14,42,58,0.55) 100%);
+  }
+  .col-card-body {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 28px;
+    color: var(--cream);
+    z-index: 2;
+  }
+  .col-card-body .eyebrow {
+    color: var(--cream);
+    opacity: 0.8;
+    margin-bottom: 10px;
+  }
+  .col-card-body h4 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(24px, 2.4vw, 40px);
+    line-height: 1.05;
+    margin-bottom: 6px;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .col-card-body .price {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+  }
+  .col-card-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  /* ========= CATEGORIES ========= */
+  .categories {
+    padding: 140px 0;
+    background: var(--cream);
+  }
+  .cat-grid {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .cat {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--sand);
+    cursor: pointer;
+  }
+  .cat-img {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1s var(--ease-slow);
+  }
+  .cat:hover .cat-img { transform: scale(1.08); }
+
+  .cat-img-biquinis { background-image: url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=700&q=80&auto=format&fit=crop'); background-color: #9ec5c0; }
+  .cat-img-maios   { background-image: url('https://images.unsplash.com/photo-1502726299822-6f583f972e02?w=700&q=80&auto=format&fit=crop'); background-color: #b8a589; }
+  .cat-img-saidas  { background-image: url('https://images.unsplash.com/photo-1548624313-0396c75e4b1a?w=700&q=80&auto=format&fit=crop'); background-color: #d8c4a4; }
+  .cat-img-acess   { background-image: url('https://images.unsplash.com/photo-1601924287811-e34de5d17476?w=700&q=80&auto=format&fit=crop'); background-color: #c4a084; }
+
+  .cat::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(14,42,58,0.7) 100%);
+    z-index: 1;
+  }
+  .cat-label {
+    position: absolute;
+    left: 22px;
+    bottom: 22px;
+    z-index: 2;
+    color: var(--cream);
+  }
+  .cat-label h5 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 28px;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .cat-label span {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat-label span::after {
+    content: '→';
+    transition: transform 0.4s var(--ease);
+  }
+  .cat:hover .cat-label span::after { transform: translateX(6px); }
+
+  /* ========= STORY / SOBRE ========= */
+  .story {
+    padding: 160px 0;
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .story-bg {
+    position: absolute;
+    top: -10%; left: -15%;
+    font-size: 500px;
+    font-family: var(--display);
+    font-style: italic;
+    opacity: 0.04;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+  .story-inner {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .story-img {
+    aspect-ratio: 4/5;
+    background: url('https://images.unsplash.com/photo-1612723683265-2710ad11b232?w=900&q=85&auto=format&fit=crop') center/cover, var(--sand);
+    background-color: #b8a589;
+    position: relative;
+  }
+  .story-img::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--coral);
+    transform: translate(18px, 18px);
+    z-index: -1;
+  }
+  .story-text .eyebrow {
+    color: var(--coral-soft);
+    margin-bottom: 24px;
+  }
+  .story-text h2 {
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 300;
+    font-family: var(--display);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .story-text h2 em {
+    font-style: italic;
+    color: var(--coral-soft);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .story-text p {
+    margin-bottom: 20px;
+    color: rgba(244, 235, 217, 0.78);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  .story-quote {
+    margin-top: 40px;
+    padding-left: 24px;
+    border-left: 2px solid var(--coral);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--cream);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    max-width: 440px;
+  }
+  .story-quote small {
+    display: block;
+    margin-top: 16px;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--coral-soft);
+  }
+
+  /* ========= PRODUCT SHOWCASE ========= */
+  .showcase {
+    padding: 140px 0;
+    background: var(--cream);
+  }
+  .showcase-head {
+    max-width: var(--container);
+    margin: 0 auto 60px;
+    text-align: center;
+  }
+  .showcase-head h3 {
+    font-size: clamp(38px, 5vw, 68px);
+    font-weight: 300;
+    font-family: var(--display);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 18px;
+    font-variation-settings: "opsz" 144;
+  }
+  .showcase-head h3 em { font-style: italic; color: var(--coral); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
+  .showcase-head p { max-width: 520px; margin: 0 auto; color: var(--ink-soft); }
+
+  .prod-grid {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 20px;
+  }
+  .prod {
+    cursor: pointer;
+    transition: transform 0.5s var(--ease);
+  }
+  .prod-img-wrap {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: var(--sand);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .prod-img {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1s var(--ease-slow);
+  }
+  .prod:hover .prod-img { transform: scale(1.05); }
+
+  .prod-img-1 { background-image: url('https://images.unsplash.com/photo-1544441893-675973e31985?w=600&q=80&auto=format&fit=crop'); background-color: #d8c4a4; }
+  .prod-img-2 { background-image: url('https://images.unsplash.com/photo-1502726299822-6f583f972e02?w=600&q=80&auto=format&fit=crop'); background-color: #b8a589; }
+  .prod-img-3 { background-image: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80&auto=format&fit=crop'); background-color: #c4a084; }
+  .prod-img-4 { background-image: url('https://images.unsplash.com/photo-1499717134347-b0fbc89bdb6a?w=600&q=80&auto=format&fit=crop'); background-color: #9ec5c0; }
+  .prod-img-5 { background-image: url('https://images.unsplash.com/photo-1541580621-cd5ba77b1cdf?w=600&q=80&auto=format&fit=crop'); background-color: #ae8c6e; }
+  .prod-img-6 { background-image: url('https://images.unsplash.com/photo-1570976447640-ac859083963f?w=600&q=80&auto=format&fit=crop'); background-color: #d4b8a0; }
+  .prod-img-7 { background-image: url('https://images.unsplash.com/photo-1582553081914-b1b62893d170?w=600&q=80&auto=format&fit=crop'); background-color: #c4a084; }
+  .prod-img-8 { background-image: url('https://images.unsplash.com/photo-1583846112692-21cc7d72ce43?w=600&q=80&auto=format&fit=crop'); background-color: #b8a589; }
+
+  .prod-badge {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 5px 10px;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  .prod-badge.new { background: var(--coral); color: var(--cream); }
+
+  .prod-quick {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    padding: 14px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform 0.4s var(--ease);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .prod:hover .prod-quick { transform: translateY(0); }
+  .prod-quick svg { width: 13px; height: 13px; fill: currentColor; }
+
+  .prod-name {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+    font-variation-settings: "opsz" 144;
+  }
+  .prod-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .prod-price {
+    font-weight: 500;
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+  .prod-swatches {
+    display: flex;
+    gap: 6px;
+  }
+  .swatch {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(14,42,58,0.2);
+  }
+
+  /* ========= JOURNAL ========= */
+  .journal {
+    padding: 140px 0;
+    background: var(--white-warm);
+  }
+  .journal-grid {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .journal-card {
+    cursor: pointer;
+  }
+  .journal-card .prod-img-wrap {
+    aspect-ratio: 4/5;
+    margin-bottom: 24px;
+  }
+  .journal-img-1 { background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop'); background-color: #9ec5c0; }
+  .journal-img-2 { background-image: url('https://images.unsplash.com/photo-1559131397-f94da358f7ca?w=800&q=80&auto=format&fit=crop'); background-color: #c4a084; }
+  .journal-img-3 { background-image: url('https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80&auto=format&fit=crop'); background-color: #b8a589; }
+
+  .journal-card h4 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 144;
+  }
+  .journal-card p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .journal-card .meta {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ========= INSTAGRAM ========= */
+  .insta {
+    padding: 100px 0 140px;
+    background: var(--cream);
+    text-align: center;
+  }
+  .insta-head {
+    max-width: var(--container);
+    margin: 0 auto 50px;
+  }
+  .insta-head .handle {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(32px, 4vw, 52px);
+    color: var(--ink);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .insta-head .handle::before { content: '@'; color: var(--coral); }
+  .insta-head p {
+    color: var(--ink-soft);
+    margin-top: 10px;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+
+  .insta-grid {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .insta-tile {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    background: var(--sand);
+    cursor: pointer;
+  }
+  .insta-tile-img {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.8s var(--ease-slow);
+  }
+  .insta-tile:hover .insta-tile-img { transform: scale(1.12); }
+  .insta-tile::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(14,42,58,0);
+    transition: background 0.4s var(--ease);
+  }
+  .insta-tile:hover::after { background: rgba(14,42,58,0.3); }
+  .insta-heart {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+    transition: all 0.4s var(--ease);
+    z-index: 2;
+    font-size: 28px;
+    color: var(--cream);
+  }
+  .insta-tile:hover .insta-heart { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  .insta-img-1 { background-image: url('https://images.unsplash.com/photo-1566479179817-c6b4b1a0f7d0?w=500&q=80&auto=format&fit=crop'); background-color: #9ec5c0; }
+  .insta-img-2 { background-image: url('https://images.unsplash.com/photo-1549396535-c11d5c55b9df?w=500&q=80&auto=format&fit=crop'); background-color: #c4a084; }
+  .insta-img-3 { background-image: url('https://images.unsplash.com/photo-1544441893-675973e31985?w=500&q=80&auto=format&fit=crop'); background-color: #b8a589; }
+  .insta-img-4 { background-image: url('https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?w=500&q=80&auto=format&fit=crop'); background-color: #d8c4a4; }
+  .insta-img-5 { background-image: url('https://images.unsplash.com/photo-1570976447640-ac859083963f?w=500&q=80&auto=format&fit=crop'); background-color: #ae8c6e; }
+  .insta-img-6 { background-image: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500&q=80&auto=format&fit=crop'); background-color: #9ec5c0; }
+
+  /* ========= WHATSAPP CTA ========= */
+  .wa-cta {
+    padding: 140px 0;
+    background: var(--coral);
+    color: var(--cream);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .wa-cta::before {
+    content: '∿';
+    position: absolute;
+    top: 20px; left: 40px;
+    font-size: 200px;
+    opacity: 0.12;
+    font-family: var(--display);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .wa-cta::after {
+    content: '∿';
+    position: absolute;
+    bottom: -60px; right: 40px;
+    font-size: 280px;
+    opacity: 0.1;
+    font-family: var(--display);
+    line-height: 1;
+    pointer-events: none;
+    transform: scaleX(-1);
+  }
+  .wa-cta-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .wa-cta .eyebrow { color: rgba(244,235,217,0.85); margin-bottom: 30px; }
+  .wa-cta h2 {
+    font-family: var(--display);
+    font-weight: 200;
+    font-size: clamp(40px, 6vw, 86px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .wa-cta h2 em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .wa-cta p {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 0 auto 40px;
+    opacity: 0.92;
+  }
+  .wa-big-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 36px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    transition: all 0.4s var(--ease);
+  }
+  .wa-big-btn:hover { background: var(--cream); color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+  .wa-big-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ========= FOOTER ========= */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 100px 0 30px;
+  }
+  .footer-grid {
+    max-width: var(--container);
+    margin: 0 auto 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1.3fr;
+    gap: 60px;
+  }
+  .footer-brand .logo { text-align: left; color: var(--cream); }
+  .footer-brand p {
+    margin-top: 20px;
+    max-width: 280px;
+    color: rgba(244,235,217,0.65);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .footer-col h5 {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--coral-soft);
+    margin-bottom: 22px;
+    font-weight: 600;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: rgba(244,235,217,0.75);
+    transition: color 0.3s var(--ease);
+    cursor: pointer;
+  }
+  .footer-col li:hover { color: var(--cream); }
+
+  .newsletter {
+    margin-top: 24px;
+  }
+  .newsletter-form {
+    display: flex;
+    border-bottom: 1px solid rgba(244,235,217,0.3);
+    padding-bottom: 10px;
+  }
+  .newsletter-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 8px 0;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: rgba(244,235,217,0.5); }
+  .newsletter-form button {
+    color: var(--coral-soft);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .social-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .social-row a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(244,235,217,0.3);
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.3s var(--ease);
+  }
+  .social-row a:hover { background: var(--coral); border-color: var(--coral); }
+  .social-row svg { width: 14px; height: 14px; fill: currentColor; }
+
+  .footer-bar {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding-top: 30px;
+    border-top: 1px solid rgba(244,235,217,0.15);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 12px;
+    color: rgba(244,235,217,0.55);
+  }
+  .payments {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(244,235,217,0.6);
+  }
+  .payments span {
+    padding: 5px 10px;
+    border: 1px solid rgba(244,235,217,0.25);
+    border-radius: 3px;
+  }
+
+  /* ========= FLOATING WHATSAPP ========= */
+  .float-wa {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 90;
+    width: 58px; height: 58px;
+    background: var(--coral);
+    color: var(--cream);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba(194,90,60,0.4);
+    transition: all 0.4s var(--ease);
+    animation: floatPulse 3s ease-in-out infinite;
+  }
+  .float-wa:hover { transform: scale(1.1); }
+  .float-wa svg { width: 26px; height: 26px; fill: currentColor; }
+  @keyframes floatPulse {
+    0%, 100% { box-shadow: 0 10px 30px rgba(194,90,60,0.4), 0 0 0 0 rgba(194,90,60,0.5); }
+    50%      { box-shadow: 0 10px 30px rgba(194,90,60,0.4), 0 0 0 18px rgba(194,90,60,0); }
+  }
+
+  /* ========= SCROLL REVEAL ========= */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========= RESPONSIVE ========= */
+  @media (max-width: 1024px) {
+    .heritage-inner { grid-template-columns: 1fr; gap: 40px; }
+    .heritage-big { font-size: 40vw; }
+    .collection-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; min-height: unset; }
+    .col-card-large { grid-row: span 1; grid-column: span 2; aspect-ratio: 16/9; }
+    .col-card:not(.col-card-large) { aspect-ratio: 3/4; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .prod-grid { grid-template-columns: repeat(2, 1fr); }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    .journal-grid { grid-template-columns: 1fr; }
+    .story-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    .nav-left, .nav-right { display: none; }
+    .nav-wrap { grid-template-columns: auto 1fr auto; padding: 14px 20px; }
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 28px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 100%;
+      height: 1.5px;
+      background: var(--ink);
+    }
+    .hero { padding-top: 0; min-height: 580px; }
+    .hero-content { padding: 0 20px 60px; }
+    .hero-scroll { display: none; }
+    .heritage { padding: 80px 0; }
+    .collection, .categories, .story, .showcase, .journal, .insta, .wa-cta { padding: 80px 0; }
+    .section-head { flex-direction: column; align-items: flex-start; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .wa-btn span { display: none; }
+    .wa-btn { padding: 10px 12px; }
+  }
+  @media (max-width: 480px) {
+    .prod-grid { grid-template-columns: 1fr; }
+    .cat-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== ANNOUNCEMENT ============== -->
+<div class="announcement">
+  <div class="announcement-track">
+    <span>Entregamos para todo o Brasil</span>
+    <span>Novas chegadas · Alto Verão 26</span>
+    <span>Personal shopper via WhatsApp</span>
+    <span>Há 30 verões desenhando a praia brasileira</span>
+    <span>Entregamos para todo o Brasil</span>
+    <span>Novas chegadas · Alto Verão 26</span>
+    <span>Personal shopper via WhatsApp</span>
+    <span>Há 30 verões desenhando a praia brasileira</span>
+  </div>
+</div>
+
+<!-- ============== HEADER ============== -->
+<header>
+  <div class="nav-wrap">
+    <nav class="nav-left">
+      <a href="#colecao">Coleção</a>
+      <a href="#biquinis">Biquínis</a>
+      <a href="#maios">Maiôs</a>
+      <a href="#saidas">Saídas</a>
+    </nav>
+
+    <div class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+
+    <a href="#" class="logo">
+      acquamare
+      <small>moda praia · desde 1996</small>
+    </a>
+
+    <div class="nav-right">
+      <a href="#acessorios">Acessórios</a>
+      <a href="#historia">Nossa história</a>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        </button>
+        <a href="https://wa.me/5500000000000" class="wa-btn" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">ALTO VERÃO 26 · COLEÇÃO AQUAMARINA</div>
+    <h1 class="display hero-title">
+      O mar que veste<br>
+      quem <em>somos</em>.
+    </h1>
+    <p class="hero-sub">
+      Moda praia feita por mulheres, para mulheres. Caimentos pensados para corpos reais, estampas que trazem o Brasil no tecido, peças que resistem a trinta verões de memórias.
+    </p>
+    <div class="hero-ctas">
+      <a href="#colecao" class="btn btn-primary">Explorar coleção →</a>
+      <a href="https://wa.me/5500000000000" class="btn btn-ghost">Falar com uma consultora</a>
+    </div>
+  </div>
+  <div class="hero-scroll">scroll ↓</div>
+</section>
+
+<!-- ============== HERITAGE 30 ============== -->
+<section class="heritage" id="historia">
+  <div class="heritage-inner">
+    <div class="heritage-big reveal">
+      30<span>Verões</span>
+    </div>
+    <div class="heritage-text reveal">
+      <div class="eyebrow eyebrow-gold">Nossa história começa em 1996</div>
+      <h2 class="display">Trinta anos<br>olhando para o mar<br>e para a mulher brasileira.</h2>
+      <p>Começamos no quintal de casa, costurando o primeiro biquíni para uma amiga. Hoje, três décadas depois, continuamos acreditando no mesmo: que moda praia é sobre liberdade, e que cada peça carrega a intimidade de quem a desenha.</p>
+      <p>Somos uma casa feita por mulheres — das que cortam o tecido às que escolhem as estampas. E é isso que você veste quando veste Acquamare.</p>
+      <div class="heritage-sign">— A casa Acquamare</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== COLLECTION FEATURE ============== -->
+<section class="collection" id="colecao">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Coleção em destaque</div>
+      <h3>Aquamarina<br><em>Alto Verão 26</em></h3>
+    </div>
+    <a href="#" class="link-more">Ver coleção completa →</a>
+  </div>
+
+  <div class="collection-grid">
+    <div class="col-card col-card-large reveal">
+      <div class="col-card-img img-1"></div>
+      <div class="col-card-overlay"></div>
+      <span class="col-card-tag">Peça-chave</span>
+      <div class="col-card-body">
+        <div class="eyebrow">Maiô Ilhabela</div>
+        <h4 class="display">Decote quadrado,<br>alma de ilha.</h4>
+      </div>
+    </div>
+    <div class="col-card reveal">
+      <div class="col-card-img img-2"></div>
+      <div class="col-card-overlay"></div>
+      <div class="col-card-body">
+        <div class="eyebrow">Biquíni</div>
+        <h4 class="display">Atlântida</h4>
+      </div>
+    </div>
+    <div class="col-card reveal">
+      <div class="col-card-img img-3"></div>
+      <div class="col-card-overlay"></div>
+      <span class="col-card-tag">Novo</span>
+      <div class="col-card-body">
+        <div class="eyebrow">Saída</div>
+        <h4 class="display">Chemisier Búzios</h4>
+      </div>
+    </div>
+    <div class="col-card reveal">
+      <div class="col-card-img img-4"></div>
+      <div class="col-card-overlay"></div>
+      <div class="col-card-body">
+        <div class="eyebrow">Biquíni</div>
+        <h4 class="display">Recife Estampado</h4>
+      </div>
+    </div>
+    <div class="col-card reveal">
+      <div class="col-card-img img-5"></div>
+      <div class="col-card-overlay"></div>
+      <div class="col-card-body">
+        <div class="eyebrow">Acessório</div>
+        <h4 class="display">Chapéu Maré</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CATEGORIES ============== -->
+<section class="categories">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Navegue</div>
+      <h3 class="display">Por <em>categoria</em></h3>
+    </div>
+  </div>
+
+  <div class="cat-grid">
+    <a href="#biquinis" class="cat reveal">
+      <div class="cat-img cat-img-biquinis"></div>
+      <div class="cat-label">
+        <h5>Biquínis</h5>
+        <span>42 peças</span>
+      </div>
+    </a>
+    <a href="#maios" class="cat reveal">
+      <div class="cat-img cat-img-maios"></div>
+      <div class="cat-label">
+        <h5>Maiôs & Bodies</h5>
+        <span>28 peças</span>
+      </div>
+    </a>
+    <a href="#saidas" class="cat reveal">
+      <div class="cat-img cat-img-saidas"></div>
+      <div class="cat-label">
+        <h5>Saídas & Vestidos</h5>
+        <span>34 peças</span>
+      </div>
+    </a>
+    <a href="#acessorios" class="cat reveal">
+      <div class="cat-img cat-img-acess"></div>
+      <div class="cat-label">
+        <h5>Acessórios</h5>
+        <span>19 peças</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============== STORY ============== -->
+<section class="story">
+  <div class="story-bg">acquamare</div>
+  <div class="story-inner">
+    <div class="story-img reveal"></div>
+    <div class="story-text reveal">
+      <div class="eyebrow">Por mulheres · Para mulheres</div>
+      <h2 class="display">Cada peça é<br>desenhada <em>ouvindo</em><br>quem vai usar.</h2>
+      <p>Antes do tecido, da estampa ou do molde, vem a escuta. Conversas com clientes que estão conosco há décadas, provas em corpos reais, ajustes até que cada cortininha caia bem — seja no 38 ou no 46.</p>
+      <p>É por isso que uma Acquamare não é só uma peça. É um pedaço de algodão conversado, cortado, costurado e finalmente entregue — pronto para virar verão.</p>
+      <div class="story-quote">
+        "A gente não faz moda praia. A gente faz a sua praia."
+        <small>Fundadoras da Acquamare</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PRODUCT SHOWCASE ============== -->
+<section class="showcase" id="biquinis">
+  <div class="showcase-head">
+    <div class="eyebrow" style="margin-bottom:18px;">Selecionadas por nós</div>
+    <h3>As <em>queridinhas</em><br>do verão</h3>
+    <p>Peças que saíram da nossa sala de criação e viraram queridinhas antes mesmo da vitrine. Seleção da equipe curatorial.</p>
+  </div>
+
+  <div class="prod-grid">
+    <div class="prod reveal">
+      <div class="prod-img-wrap">
+        <span class="prod-badge new">Novo</span>
+        <div class="prod-img prod-img-1"></div>
+        <a href="https://wa.me/5500000000000" class="prod-quick">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Consultar
+        </a>
+      </div>
+      <h4 class="prod-name">Biquíni Atlântida</h4>
+      <div class="prod-meta">
+        <span class="prod-price">R$ 398</span>
+        <div class="prod-swatches">
+          <span class="swatch" style="background:#0E2A3A"></span>
+          <span class="swatch" style="background:#C25A3C"></span>
+          <span class="swatch" style="background:#F4EBD9"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-img-wrap">
+        <div class="prod-img prod-img-2"></div>
+        <a href="https://wa.me/5500000000000" class="prod-quick">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Consultar
+        </a>
+      </div>
+      <h4 class="prod-name">Maiô Ilhabela</h4>
+      <div class="prod-meta">
+        <span class="prod-price">R$ 520</span>
+        <div class="prod-swatches">
+          <span class="swatch" style="background:#9EC5C0"></span>
+          <span class="swatch" style="background:#D8C4A4"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-img-wrap">
+        <span class="prod-badge">Best seller</span>
+        <div class="prod-img prod-img-3"></div>
+        <a href="https://wa.me/5500000000000" class="prod-quick">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Consultar
+        </a>
+      </div>
+      <h4 class="prod-name">Saída Chemisier Búzios</h4>
+      <div class="prod-meta">
+        <span class="prod-price">R$ 620</span>
+        <div class="prod-swatches">
+          <span class="swatch" style="background:#F4EBD9"></span>
+          <span class="swatch" style="background:#B89762"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-img-wrap">
+        <div class="prod-img prod-img-4"></div>
+        <a href="https://wa.me/5500000000000" class="prod-quick">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Consultar
+        </a>
+      </div>
+      <h4 class="prod-name">Biquíni Recife</h4>
+      <div class="prod-meta">
+        <span class="prod-price">R$ 428</span>
+        <div class="prod-swatches">
+          <span class="swatch" style="background:#C25A3C"></span>
+          <span class="swatch" style="background:#0E2A3A"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-img-wrap">
+        <div class="prod-img prod-img-5"></div>
+        <a href="https://wa.me/5500000000000" class="prod-quick">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Consultar
+        </a>
+      </div>
+      <h4 class="prod-name">Biquíni Noronha</h4>
+      <div class="prod-meta">
+        <span class="prod-price">R$ 378</span>
+        <div class="prod-swatches">
+          <span class="swatch" style="background:#9EC5C0"></span>
+          <span class="swatch" style="background:#F4EBD9"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-img-wrap">
+        <span class="prod-badge new">Novo</span>
+        <div class="prod-img prod-img-6"></div>
+        <a href="https://wa.me/5500000000000" class="prod-quick">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Consultar
+        </a>
+      </div>
+      <h4 class="prod-name">Maiô Copacabana</h4>
+      <div class="prod-meta">
+        <span class="prod-price">R$ 560</span>
+        <div class="prod-swatches">
+          <span class="swatch" style="background:#0E2A3A"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-img-wrap">
+        <div class="prod-img prod-img-7"></div>
+        <a href="https://wa.me/5500000000000" class="prod-quick">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Consultar
+        </a>
+      </div>
+      <h4 class="prod-name">Kaftan Trancoso</h4>
+      <div class="prod-meta">
+        <span class="prod-price">R$ 690</span>
+        <div class="prod-swatches">
+          <span class="swatch" style="background:#F4EBD9"></span>
+          <span class="swatch" style="background:#B89762"></span>
+          <span class="swatch" style="background:#C25A3C"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-img-wrap">
+        <span class="prod-badge">Best seller</span>
+        <div class="prod-img prod-img-8"></div>
+        <a href="https://wa.me/5500000000000" class="prod-quick">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Consultar
+        </a>
+      </div>
+      <h4 class="prod-name">Biquíni Jericoacoara</h4>
+      <div class="prod-meta">
+        <span class="prod-price">R$ 418</span>
+        <div class="prod-swatches">
+          <span class="swatch" style="background:#D8C4A4"></span>
+          <span class="swatch" style="background:#9EC5C0"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== JOURNAL ============== -->
+<section class="journal">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">Diário da praia</div>
+      <h3 class="display">De <em>quem veste</em>,<br>para quem vai vestir.</h3>
+    </div>
+    <a href="#" class="link-more">Ler tudo →</a>
+  </div>
+
+  <div class="journal-grid">
+    <article class="journal-card reveal">
+      <div class="prod-img-wrap"><div class="prod-img journal-img-1"></div></div>
+      <div class="meta">Guia · 7 min</div>
+      <h4>Como escolher o biquíni certo para o seu corpo — sem esforço, sem regras</h4>
+      <p>Três décadas ouvindo mulheres nos ensinaram uma coisa: não existe biquíni ideal. Existe o que cai bem em você — e a gente ajuda a encontrar.</p>
+    </article>
+    <article class="journal-card reveal">
+      <div class="prod-img-wrap"><div class="prod-img journal-img-2"></div></div>
+      <div class="meta">Editorial · Alto Verão 26</div>
+      <h4>Aquamarina: o azul que inspirou toda uma coleção</h4>
+      <p>Inspirada na cor da água de Noronha ao meio-dia, a coleção chega em tons que mudam com a luz — como o próprio mar.</p>
+    </article>
+    <article class="journal-card reveal">
+      <div class="prod-img-wrap"><div class="prod-img journal-img-3"></div></div>
+      <div class="meta">Bastidores · 5 min</div>
+      <h4>Dentro do atelier: um dia com as mãos que costuram a Acquamare</h4>
+      <p>Entre tecidos esticados e linhas de cor, visitamos o nosso atelier em dia de produção. Um olhar íntimo sobre o que acontece antes da vitrine.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============== INSTAGRAM ============== -->
+<section class="insta">
+  <div class="insta-head">
+    <div class="eyebrow" style="margin-bottom:18px;">Siga-nos no Instagram</div>
+    <a href="https://www.instagram.com/acquamare_oficial/" class="handle">acquamare_oficial</a>
+    <p>Compartilhe seu verão usando <strong>#acquamare</strong> e <strong>#30veroesdeelegancia</strong></p>
+  </div>
+
+  <div class="insta-grid">
+    <div class="insta-tile reveal"><div class="insta-tile-img insta-img-1"></div><span class="insta-heart">♡</span></div>
+    <div class="insta-tile reveal"><div class="insta-tile-img insta-img-2"></div><span class="insta-heart">♡</span></div>
+    <div class="insta-tile reveal"><div class="insta-tile-img insta-img-3"></div><span class="insta-heart">♡</span></div>
+    <div class="insta-tile reveal"><div class="insta-tile-img insta-img-4"></div><span class="insta-heart">♡</span></div>
+    <div class="insta-tile reveal"><div class="insta-tile-img insta-img-5"></div><span class="insta-heart">♡</span></div>
+    <div class="insta-tile reveal"><div class="insta-tile-img insta-img-6"></div><span class="insta-heart">♡</span></div>
+  </div>
+</section>
+
+<!-- ============== WHATSAPP CTA ============== -->
+<section class="wa-cta">
+  <div class="wa-cta-inner">
+    <div class="eyebrow">Atendimento personalizado</div>
+    <h2 class="display">Escolha com<br>uma <em>consultora</em>.</h2>
+    <p>Nossa equipe de personal shoppers está online para te ajudar a escolher a peça ideal: do tamanho à estampa, do look à entrega. Tudo pelo WhatsApp, como há 30 verões.</p>
+    <a href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Acquamare%20e%20queria%20ajuda%20para%20escolher%20uma%20pe%C3%A7a." class="wa-big-btn">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Conversar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">acquamare<small>moda praia · desde 1996</small></a>
+      <p>Há 30 verões desenhando elegância, conforto e exclusividade para a mulher brasileira. Feito por mulheres, para mulheres.</p>
+      <div class="social-row">
+        <a href="https://www.instagram.com/acquamare_oficial/" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="#" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.84-.1z"/></svg>
+        </a>
+        <a href="#" aria-label="Pinterest">
+          <svg viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.098.119.112.224.083.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.748-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Loja</h5>
+      <ul>
+        <li>Novidades</li>
+        <li>Biquínis</li>
+        <li>Maiôs</li>
+        <li>Saídas & Vestidos</li>
+        <li>Acessórios</li>
+        <li>Coleção Aquamarina</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Atendimento</h5>
+      <ul>
+        <li>Guia de medidas</li>
+        <li>Trocas & devoluções</li>
+        <li>Formas de pagamento</li>
+        <li>Perguntas frequentes</li>
+        <li>Personal shopper</li>
+        <li>Fale conosco</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Acquamare</h5>
+      <ul>
+        <li>Nossa história</li>
+        <li>30 verões</li>
+        <li>Imprensa</li>
+        <li>Trabalhe conosco</li>
+        <li>Sustentabilidade</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Receba nossos lançamentos</h5>
+      <p style="font-size:13px; color:rgba(244,235,217,0.7); line-height:1.6; margin-bottom:16px;">Seja a primeira a saber das novidades e receba ofertas exclusivas.</p>
+      <div class="newsletter">
+        <div class="newsletter-form">
+          <input type="email" placeholder="seu e-mail">
+          <button>Assinar →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div>© 2026 Acquamare · Moda Praia · Todos os direitos reservados</div>
+    <div class="payments">
+      <span>Pix</span>
+      <span>Boleto</span>
+      <span>Cartão</span>
+      <span>WhatsApp</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============== FLOATING WHATSAPP ============== -->
+<a href="https://wa.me/5500000000000" class="float-wa" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  // Scroll reveal
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  revealElements.forEach(el => observer.observe(el));
+
+  // Header shadow on scroll
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.style.boxShadow = '0 10px 30px -20px rgba(14,42,58,0.2)';
+    } else {
+      header.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
