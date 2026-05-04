@@ -20,7 +20,7 @@ docker compose exec backend rails db:prepare
 
 Serviços:
 
-- API: `http://localhost:3000/api/v1`
+- API: `http://localhost:3010/api/v1`
 - Frontend: `http://localhost:5173`
 - Postgres: `localhost:5432`
 - Redis: `localhost:6379`
