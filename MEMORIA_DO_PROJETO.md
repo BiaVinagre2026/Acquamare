@@ -7,7 +7,7 @@
 - Usar o site estatico `acquamare-site.html` como fonte principal de requisitos.
 - Servir o site visual em `http://localhost:3010/`.
 - Manter API em `http://localhost:3010/api/v1`.
-- Evitar expor porta local separada para o frontend da Acquamare; o fluxo local deve concentrar visualizacao e API em `3010`.
+- Servir a pagina de cliente separada em `http://localhost:3100/`.
 
 ## Requisitos Confirmados
 
@@ -169,12 +169,22 @@
   - criacao de endereco
   - checkout com `payment_method: pix`
   - pedido retornou numero, status de pagamento `waiting` e total correto
+- Login admin iniciado:
+  - rodape recebeu botao discreto `Login admin`
+  - botao abre modal de acesso administrativo
+  - backend recebeu tabela `admin_users`
+  - backend recebeu endpoint `POST /api/v1/admin/login`
+  - seed cria admin local padrao `admin@acquamare.local`
+  - senha local padrao: `admin12345`
+- Validacao feita por HTTP:
+  - `POST /api/v1/admin/login` retornou admin ativo e token
 
 ## Proxima Fase Recomendada
 
 - Adicionar calculo inicial de frete por CEP ou regra fixa por estado.
 - Criar area visual `Meus pedidos` para cliente consultar pedidos feitos.
 - Evoluir pagamento de `pix`, `cartao` e `whatsapp` de escolha inicial para integracao real ou fluxo operacional.
+- Criar painel admin real para catalogo, pedidos e homepage.
 
 ## Insights Publicos da Marca
 

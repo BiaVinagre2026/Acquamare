@@ -12,6 +12,9 @@ Rails.application.routes.draw do
       post "register", to: "registrations#create"
       post "login", to: "sessions#create"
       get "me", to: "me#show"
+      namespace :admin do
+        post "login", to: "sessions#create"
+      end
       resources :addresses, controller: :customer_addresses, only: %i[index show create update destroy]
 
       resource :cart, only: %i[show create], controller: :cart do

@@ -111,8 +111,9 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--cream);
-    border-bottom: 1px solid rgba(14, 42, 58, 0.08);
+    background: #050505;
+    color: var(--cream);
+    border-bottom: 1px solid rgba(244, 235, 217, 0.16);
     transition: background 0.4s var(--ease);
   }
   .nav-wrap {
@@ -146,12 +147,12 @@
     left: 0; right: 100%;
     bottom: 0;
     height: 1px;
-    background: var(--ink);
+    background: var(--cream);
     transition: right 0.4s var(--ease);
   }
   .nav-left a:hover::after, .nav-right a:hover::after { right: 0; }
   #account-link.is-logged {
-    color: var(--coral);
+    color: var(--cream);
   }
 
   .logo {
@@ -163,7 +164,7 @@
     justify-content: center;
     background: #050505;
     color: var(--cream);
-    border-radius: 999px;
+    border-radius: 0;
     font-family: var(--sans);
     font-style: normal;
     font-weight: 300;
@@ -195,8 +196,8 @@
     border-radius: 50%;
     transition: background 0.3s var(--ease);
   }
-  .icon-btn:hover { background: var(--cream-2); }
-  .icon-btn svg { width: 18px; height: 18px; stroke: var(--ink); }
+  .icon-btn:hover { background: rgba(244,235,217,0.1); }
+  .icon-btn svg { width: 18px; height: 18px; stroke: var(--cream); }
 
   .account-btn,
   .cart-btn {
@@ -206,10 +207,10 @@
     justify-content: center;
     gap: 8px;
     padding: 0 14px;
-    border: 1px solid rgba(14, 42, 58, 0.16);
+    border: 1px solid rgba(244, 235, 217, 0.28);
     border-radius: 999px;
-    background: rgba(250, 245, 234, 0.7);
-    color: var(--ink);
+    background: transparent;
+    color: var(--cream);
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -217,7 +218,7 @@
   }
   .account-btn:hover,
   .cart-btn:hover {
-    background: var(--cream-2);
+    background: rgba(244,235,217,0.1);
     transform: translateY(-1px);
   }
   .cart-count {
@@ -778,25 +779,31 @@
 
   /* ========= PRODUCT SHOWCASE ========= */
   .showcase {
-    padding: 140px 0;
+    padding: 118px 0 132px;
     background: var(--cream);
   }
   .showcase-head {
     max-width: var(--container);
-    margin: 0 auto 60px;
+    margin: 0 auto 48px;
     text-align: center;
   }
   .showcase-head h3 {
-    font-size: clamp(38px, 5vw, 68px);
+    font-size: clamp(34px, 4.2vw, 58px);
     font-weight: 300;
     font-family: var(--display);
-    letter-spacing: -0.02em;
-    line-height: 1;
-    margin-bottom: 18px;
+    letter-spacing: 0;
+    line-height: 0.95;
+    margin-bottom: 16px;
+    white-space: nowrap;
     font-variation-settings: "opsz" 144;
   }
   .showcase-head h3 em { font-style: italic; color: var(--coral); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
   .showcase-head p { max-width: 520px; margin: 0 auto; color: var(--ink-soft); }
+  @media (max-width: 900px) {
+    .showcase-head h3 {
+      white-space: normal;
+    }
+  }
 
   .prod-grid {
     max-width: var(--container);
@@ -974,8 +981,16 @@
 
   /* ========= JOURNAL ========= */
   .journal {
-    padding: 140px 0;
+    padding: 116px 0 132px;
     background: var(--white-warm);
+  }
+  .journal .section-head {
+    margin-bottom: 46px;
+  }
+  .journal-title {
+    font-size: clamp(36px, 4vw, 58px);
+    line-height: 0.95;
+    white-space: nowrap;
   }
   .journal-grid {
     max-width: var(--container);
@@ -1015,6 +1030,11 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--gold);
+  }
+  @media (max-width: 1100px) {
+    .journal-title {
+      white-space: normal;
+    }
   }
 
   /* ========= INSTAGRAM ========= */
@@ -1398,7 +1418,7 @@
 
   /* ========= WHATSAPP CTA ========= */
   .wa-cta {
-    padding: 140px 0;
+    padding: 72px 0;
     background: var(--coral);
     color: var(--cream);
     text-align: center;
@@ -1427,20 +1447,21 @@
     transform: scaleX(-1);
   }
   .wa-cta-inner {
-    max-width: 780px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 0 24px;
     position: relative;
     z-index: 2;
   }
-  .wa-cta .eyebrow { color: rgba(244,235,217,0.85); margin-bottom: 30px; }
+  .wa-cta .eyebrow { color: rgba(244,235,217,0.85); margin-bottom: 14px; }
   .wa-cta h2 {
     font-family: var(--display);
     font-weight: 200;
-    font-size: clamp(40px, 6vw, 86px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    margin-bottom: 28px;
+    font-size: clamp(34px, 4.2vw, 58px);
+    line-height: 0.95;
+    letter-spacing: 0;
+    margin-bottom: 16px;
+    white-space: nowrap;
     font-variation-settings: "opsz" 144, "SOFT" 50;
   }
   .wa-cta h2 em {
@@ -1448,17 +1469,17 @@
     font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
   }
   .wa-cta p {
-    font-size: 18px;
-    line-height: 1.6;
-    max-width: 560px;
-    margin: 0 auto 40px;
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 760px;
+    margin: 0 auto 24px;
     opacity: 0.92;
   }
   .wa-big-btn {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 20px 36px;
+    padding: 16px 30px;
     background: var(--ink);
     color: var(--cream);
     font-size: 13px;
@@ -1469,6 +1490,11 @@
   }
   .wa-big-btn:hover { background: var(--cream); color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
   .wa-big-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  @media (max-width: 900px) {
+    .wa-cta h2 {
+      white-space: normal;
+    }
+  }
 
   /* ========= FOOTER ========= */
   footer {
@@ -1576,6 +1602,24 @@
     font-size: 12px;
     color: rgba(244,235,217,0.55);
   }
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .admin-login-btn {
+    color: rgba(244,235,217,0.68);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(244,235,217,0.28);
+    padding-bottom: 3px;
+  }
+  .admin-login-btn:hover {
+    color: var(--cream);
+    border-bottom-color: var(--cream);
+  }
   .payments {
     display: flex;
     gap: 10px;
@@ -1588,6 +1632,68 @@
     padding: 5px 10px;
     border: 1px solid rgba(244,235,217,0.25);
     border-radius: 3px;
+  }
+  .admin-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease);
+  }
+  .admin-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .admin-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5,5,5,0.62);
+  }
+  .admin-panel {
+    width: min(420px, 100%);
+    position: relative;
+    z-index: 1;
+    padding: 30px;
+    border-radius: 8px;
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.28);
+  }
+  .admin-panel h3 {
+    margin-bottom: 10px;
+    font-family: var(--display);
+    font-size: 42px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .admin-panel p {
+    margin-bottom: 22px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .admin-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(14,42,58,0.08);
+    color: var(--ink);
+    font-size: 18px;
+  }
+  .admin-form {
+    display: grid;
+    gap: 14px;
+  }
+  .admin-form .btn {
+    width: 100%;
+    justify-content: center;
   }
 
   /* ========= FLOATING WHATSAPP ========= */
@@ -1713,8 +1819,8 @@
 
     <div class="nav-right">
       <a href="#historia">Nossa história</a>
-      <a href="#cadastro">Cadastro</a>
-      <a href="/#login" id="account-link" target="_blank" rel="noopener">Cliente</a>
+      <a href="http://localhost:3100/#cadastro">Cadastro</a>
+      <a href="http://localhost:3100/" id="account-link">Cliente</a>
       <div class="nav-actions">
         <button class="icon-btn" aria-label="Buscar">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
@@ -2090,7 +2196,7 @@
   <div class="section-head">
     <div>
       <div class="eyebrow" style="margin-bottom:14px;">Diário da praia</div>
-      <h3 class="display">De <em>quem veste</em>,<br>para quem vai vestir.</h3>
+      <h3 class="display journal-title">De <em>quem veste</em>, para quem vai vestir.</h3>
     </div>
     <a href="#" class="link-more">Ler tudo →</a>
   </div>
@@ -2154,54 +2260,7 @@
   </div>
 </section>
 
-<!-- ============== LOGIN E CARRINHO ============== -->
-<section class="shop-flow" id="login">
-  <div class="shop-flow-inner">
-    <div class="login-panel reveal">
-      <div class="eyebrow" style="margin-bottom:14px;">Minha conta</div>
-      <h3>Entre para comprar.</h3>
-      <p>Acesse sua conta para salvar endereço, acompanhar pedidos e finalizar a compra com atendimento Acquamare.</p>
-      <form class="login-form" id="login-form">
-        <div class="field">
-          <label for="customer-email">E-mail</label>
-          <input id="customer-email" type="email" placeholder="cliente@email.com" autocomplete="email" required>
-        </div>
-        <div class="field">
-          <label for="customer-password">Senha</label>
-          <input id="customer-password" type="password" placeholder="Sua senha" autocomplete="current-password" required>
-        </div>
-        <div class="login-actions">
-          <button type="submit" class="btn btn-primary" id="login-submit">Entrar</button>
-          <a href="#cadastro" class="link-more">Criar cadastro →</a>
-        </div>
-        <div class="form-message" id="login-message" aria-live="polite"></div>
-      </form>
-
-      <form class="register-form" id="register-form">
-        <div class="eyebrow" id="cadastro">Novo cadastro</div>
-        <div class="field">
-          <label for="register-name">Nome</label>
-          <input id="register-name" type="text" placeholder="Seu nome" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="register-email">E-mail</label>
-          <input id="register-email" type="email" placeholder="cliente@email.com" autocomplete="email" required>
-        </div>
-        <div class="field">
-          <label for="register-phone">Telefone</label>
-          <input id="register-phone" type="tel" placeholder="(11) 99999-8888" autocomplete="tel">
-        </div>
-        <div class="field">
-          <label for="register-password">Senha</label>
-          <input id="register-password" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
-        </div>
-        <div class="login-actions">
-          <button type="submit" class="btn btn-primary" id="register-submit">Cadastrar</button>
-        </div>
-        <div class="form-message" id="register-message" aria-live="polite"></div>
-      </form>
-    </div>
-
+<!-- ============== CARRINHO ============== -->
     <aside class="cart-preview" id="carrinho" aria-label="Sacola de compras">
       <div class="cart-drawer-head">
         <div>
@@ -2282,8 +2341,6 @@
         <button type="button" class="btn btn-ghost" data-cart-close>Continuar comprando</button>
       </div>
     </aside>
-  </div>
-</section>
 
 <div class="cart-backdrop" id="cart-backdrop" data-cart-close></div>
 
@@ -2291,7 +2348,7 @@
 <section class="wa-cta" id="atendimento">
   <div class="wa-cta-inner">
     <div class="eyebrow">Atendimento personalizado</div>
-    <h2 class="display">Escolha com<br>uma <em>consultora</em>.</h2>
+    <h2 class="display">Escolha com uma <em>consultora</em>.</h2>
     <p>Nossa equipe de personal shoppers está online para te ajudar a escolher a peça ideal: do tamanho à estampa, do look à entrega. Tudo pelo WhatsApp, como há 30 verões.</p>
     <a href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Acquamare%20e%20queria%20ajuda%20para%20escolher%20uma%20pe%C3%A7a." class="wa-big-btn">
       <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
@@ -2367,7 +2424,10 @@
   </div>
 
   <div class="footer-bar">
-    <div>© 2026 Acquamare · Moda Praia · Todos os direitos reservados</div>
+    <div class="footer-legal">
+      <span>© 2026 Acquamare · Moda Praia · Todos os direitos reservados</span>
+      <button type="button" class="admin-login-btn" data-admin-open>Login admin</button>
+    </div>
     <div class="payments">
       <span>Pix</span>
       <span>Boleto</span>
@@ -2376,6 +2436,28 @@
     </div>
   </div>
 </footer>
+
+<div class="admin-modal" id="admin-modal" aria-hidden="true">
+  <div class="admin-modal-backdrop" data-admin-close></div>
+  <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <button type="button" class="admin-close" aria-label="Fechar login admin" data-admin-close>×</button>
+    <div class="eyebrow" style="margin-bottom:12px;">Área administrativa</div>
+    <h3 id="admin-title">Login admin.</h3>
+    <p>Acesso interno para gestão da loja Acquamare.</p>
+    <form class="admin-form" id="admin-login-form">
+      <div class="field">
+        <label for="admin-email">E-mail</label>
+        <input id="admin-email" type="email" placeholder="admin@acquamare.local" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="admin-password">Senha</label>
+        <input id="admin-password" type="password" placeholder="Senha admin" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="admin-submit">Entrar no admin</button>
+      <div class="form-message" id="admin-message" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
 
 <!-- ============== FLOATING WHATSAPP ============== -->
 <a href="https://wa.me/5500000000000" class="float-wa" aria-label="WhatsApp">
@@ -2448,22 +2530,22 @@
   const CATEGORY_CONTENT = {
     biquinis: {
       eyebrow: 'Biquínis',
-      title: 'Biquínis <em>para viver</em><br>o verão',
+      title: 'Biquínis <em>para viver</em> o verão',
       text: 'Modelagens elegantes, cores solares e peças pensadas para acompanhar praia, piscina e viagem.'
     },
     maios: {
       eyebrow: 'Maiôs',
-      title: 'Maiôs <em>com presença</em><br>de resort',
+      title: 'Maiôs <em>com presença</em> de resort',
       text: 'Peças inteiras com acabamento confortável, recortes limpos e leitura sofisticada.'
     },
     saidas: {
       eyebrow: 'Saídas',
-      title: 'Saídas <em>leves</em><br>para depois do mar',
+      title: 'Saídas <em>leves</em> para depois do mar',
       text: 'Chemisiers, kaftans e sobreposições para transformar o beachwear em look completo.'
     },
     acessorios: {
       eyebrow: 'Acessórios',
-      title: 'Acessórios <em>para finalizar</em><br>a produção',
+      title: 'Acessórios <em>para finalizar</em> a produção',
       text: 'Itens de verão para completar a mala de praia com textura, proteção e elegância.'
     }
   };
@@ -2648,6 +2730,32 @@
     message.textContent = text;
     message.classList.toggle('is-error', type === 'error');
     message.classList.toggle('is-success', type === 'success');
+  }
+
+  function setAdminMessage(text, type = '') {
+    const message = document.querySelector('#admin-message');
+    if (!message) return;
+
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  function openAdminLogin() {
+    const modal = document.querySelector('#admin-modal');
+    if (!modal) return;
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    window.setTimeout(() => document.querySelector('#admin-email')?.focus({ preventScroll: true }), 120);
+  }
+
+  function closeAdminLogin() {
+    const modal = document.querySelector('#admin-modal');
+    if (!modal) return;
+
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
   }
 
   function checkoutFieldValue(id) {
@@ -2860,9 +2968,45 @@
     }
   }
 
+  async function submitAdminLogin(form) {
+    const submitButton = document.querySelector('#admin-submit');
+    const email = document.querySelector('#admin-email').value.trim();
+    const password = document.querySelector('#admin-password').value;
+
+    setAdminMessage('Entrando...');
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const payload = await apiRequest('/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password })
+      });
+
+      localStorage.setItem('acquamare_admin_token', payload.token);
+      localStorage.setItem('acquamare_admin', JSON.stringify(payload.data));
+      setAdminMessage(`Bem-vinda, ${payload.data.name}. Acesso admin conectado.`, 'success');
+      form.reset();
+    } catch (error) {
+      setAdminMessage(error.message, 'error');
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  }
+
   document.querySelector('#cart-open')?.addEventListener('click', (event) => {
     event.preventDefault();
     openCart();
+  });
+
+  document.querySelector('[data-admin-open]')?.addEventListener('click', openAdminLogin);
+
+  document.querySelectorAll('[data-admin-close]').forEach((trigger) => {
+    trigger.addEventListener('click', closeAdminLogin);
+  });
+
+  document.querySelector('#admin-login-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submitAdminLogin(event.currentTarget);
   });
 
   document.querySelector('#checkout-form')?.addEventListener('submit', (event) => {

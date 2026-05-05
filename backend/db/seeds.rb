@@ -204,3 +204,9 @@ catalog.each do |item|
     end
   end
 end
+
+admin = AdminUser.find_or_initialize_by(email: ENV.fetch("ADMIN_EMAIL", "admin@acquamare.local"))
+admin.name = ENV.fetch("ADMIN_NAME", "Admin Acquamare")
+admin.status = "active"
+admin.password = ENV.fetch("ADMIN_PASSWORD", "admin12345") if admin.new_record? || ENV["ADMIN_PASSWORD"].present?
+admin.save!

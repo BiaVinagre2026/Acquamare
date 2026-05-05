@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cliente | Acquamare</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+  :root {
+    --ink: #0e2a3a;
+    --ink-soft: rgba(14,42,58,0.76);
+    --cream: #f4ebd9;
+    --cream-2: #efe1bd;
+    --coral: #c95f3d;
+    --line: rgba(14,42,58,0.14);
+    --sans: Inter, system-ui, sans-serif;
+    --display: "Instrument Serif", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+  a { color: inherit; text-decoration: none; }
+  .topbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px clamp(20px, 5vw, 64px);
+    border-bottom: 1px solid var(--line);
+    background: rgba(244,235,217,0.86);
+  }
+  .brand {
+    padding: 10px 16px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .topbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .account-page {
+    padding: clamp(28px, 6vw, 72px) clamp(16px, 5vw, 64px);
+  }
+  .account-panel {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 44px);
+    background: var(--cream-2);
+    border: 1px solid rgba(14,42,58,0.16);
+    border-radius: 8px;
+  }
+  .eyebrow {
+    margin-bottom: 18px;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin-bottom: 22px;
+    font-family: var(--display);
+    font-size: clamp(52px, 8vw, 84px);
+    font-weight: 300;
+    line-height: 0.95;
+  }
+  .lead {
+    max-width: 760px;
+    margin-bottom: 34px;
+    color: var(--ink-soft);
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.62;
+  }
+  .form-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .field input {
+    width: 100%;
+    min-height: 58px;
+    border: 1px solid rgba(14,42,58,0.18);
+    border-radius: 7px;
+    padding: 0 18px;
+    background: rgba(255,255,255,0.58);
+    color: var(--ink);
+    font: inherit;
+    font-size: 18px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 14px;
+  }
+  .btn {
+    min-height: 58px;
+    border: 0;
+    border-radius: 999px;
+    padding: 0 34px;
+    background: #fff7e8;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .link-more {
+    border-bottom: 1px solid transparent;
+    font-size: 13px;
+  }
+  .link-more:hover { border-bottom-color: currentColor; }
+  .register-form {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 96px;
+  }
+  .form-message {
+    min-height: 22px;
+    margin-top: 8px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .form-message.is-error { color: var(--coral); }
+  .form-message.is-success { color: var(--ink); }
+  @media (max-width: 680px) {
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .account-panel { padding: 24px 18px; }
+    h1 { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="brand">Acquamare</a>
+  <nav>
+    <a href="http://localhost:3010/">Loja</a>
+    <a href="http://localhost:3010/#carrinho">Carrinho</a>
+  </nav>
+</header>
+
+<main class="account-page">
+  <section class="account-panel">
+    <div class="eyebrow">Minha conta</div>
+    <h1>Entre para comprar.</h1>
+    <p class="lead">Acesse sua conta para salvar endereço, acompanhar pedidos e finalizar a compra com atendimento Acquamare.</p>
+
+    <form class="form-grid" id="login-form">
+      <div class="field">
+        <label for="customer-email">E-mail</label>
+        <input id="customer-email" type="email" placeholder="cliente@email.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="customer-password">Senha</label>
+        <input id="customer-password" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn" id="login-submit">Entrar</button>
+        <a href="#cadastro" class="link-more" id="create-account-link">Criar cadastro →</a>
+      </div>
+      <div class="form-message" id="login-message" aria-live="polite"></div>
+    </form>
+
+    <form class="form-grid register-form" id="register-form">
+      <div class="eyebrow" id="cadastro">Novo cadastro</div>
+      <div class="field">
+        <label for="register-name">Nome</label>
+        <input id="register-name" type="text" placeholder="Seu nome" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="register-email">E-mail</label>
+        <input id="register-email" type="email" placeholder="cliente@email.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="register-phone">Telefone</label>
+        <input id="register-phone" type="tel" placeholder="(11) 99999-8888" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="register-password">Senha</label>
+        <input id="register-password" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn" id="register-submit">Cadastrar</button>
+      </div>
+      <div class="form-message" id="register-message" aria-live="polite"></div>
+    </form>
+  </section>
+</main>
+
+<script>
+  const API_BASE_URL = 'http://localhost:3010/api/v1';
+
+  const authStore = {
+    get token() {
+      return localStorage.getItem('acquamare_customer_token');
+    },
+    setSession(token, customer) {
+      localStorage.setItem('acquamare_customer_token', token);
+      localStorage.setItem('acquamare_customer', JSON.stringify(customer));
+    },
+    clear() {
+      localStorage.removeItem('acquamare_customer_token');
+      localStorage.removeItem('acquamare_customer');
+    }
+  };
+
+  function setMessage(selector, text, type = '') {
+    const message = document.querySelector(selector);
+    if (!message) return;
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  async function apiRequest(path, options = {}) {
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    };
+
+    if (authStore.token) {
+      headers.Authorization = `Bearer ${authStore.token}`;
+    }
+
+    const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
+    const payload = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(payload.error || 'Nao foi possivel concluir a operacao');
+    }
+
+    return payload;
+  }
+
+  document.querySelector('#create-account-link')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    history.pushState(null, '', '#cadastro');
+    document.querySelector('#register-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => document.querySelector('#register-name')?.focus({ preventScroll: true }), 450);
+  });
+
+  document.querySelector('#login-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = document.querySelector('#login-submit');
+    const email = document.querySelector('#customer-email').value.trim();
+    const password = document.querySelector('#customer-password').value;
+
+    setMessage('#login-message', 'Entrando...');
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const payload = await apiRequest('/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password })
+      });
+      authStore.setSession(payload.token, payload.data);
+      setMessage('#login-message', `Bem-vinda, ${payload.data.name}.`, 'success');
+    } catch (error) {
+      setMessage('#login-message', error.message, 'error');
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+
+  document.querySelector('#register-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = document.querySelector('#register-submit');
+    const name = document.querySelector('#register-name').value.trim();
+    const email = document.querySelector('#register-email').value.trim();
+    const phone = document.querySelector('#register-phone').value.trim();
+    const password = document.querySelector('#register-password').value;
+
+    setMessage('#register-message', 'Criando cadastro...');
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const payload = await apiRequest('/register', {
+        method: 'POST',
+        body: JSON.stringify({
+          customer: {
+            name,
+            email,
+            phone,
+            password,
+            password_confirmation: password
+          }
+        })
+      });
+      authStore.setSession(payload.token, payload.data);
+      setMessage('#register-message', `Cadastro criado. Bem-vinda, ${payload.data.name}.`, 'success');
+      event.currentTarget.reset();
+    } catch (error) {
+      setMessage('#register-message', error.message, 'error');
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+
+  if (window.location.hash === '#cadastro') {
+    document.querySelector('#register-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => document.querySelector('#register-name')?.focus({ preventScroll: true }), 450);
+  } else {
+    window.setTimeout(() => document.querySelector('#customer-email')?.focus({ preventScroll: true }), 250);
+  }
+</script>
+</body>
+</html>

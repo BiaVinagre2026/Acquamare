@@ -43,6 +43,15 @@ class ApplicationController < ActionController::API
     )
   end
 
+  def admin_token(admin)
+    Rails.application.message_verifier(:admin_auth).generate(
+      {
+        "admin_id" => admin.id,
+        "issued_at" => Time.current.iso8601
+      }
+    )
+  end
+
   def not_found(error)
     render json: { error: "Recurso não encontrado", detail: error.message }, status: :not_found
   end
