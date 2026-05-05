@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_05_05_103000) do
+ActiveRecord::Schema[7.2].define(version: 2026_05_05_124500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -138,9 +138,11 @@ ActiveRecord::Schema[7.2].define(version: 2026_05_05_103000) do
     t.jsonb "shipping_address", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "payment_method", default: "whatsapp", null: false
     t.index ["cart_id"], name: "index_orders_on_cart_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["number"], name: "index_orders_on_number", unique: true
+    t.index ["payment_method"], name: "index_orders_on_payment_method"
     t.index ["payment_status"], name: "index_orders_on_payment_status"
     t.index ["status"], name: "index_orders_on_status"
   end

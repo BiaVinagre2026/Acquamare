@@ -4,6 +4,7 @@ class OrderSerializer
       id: order.id,
       number: order.number,
       status: order.status,
+      payment_method: order.payment_method,
       payment_status: order.payment_status,
       subtotal_cents: order.subtotal_cents,
       shipping_cents: order.shipping_cents,

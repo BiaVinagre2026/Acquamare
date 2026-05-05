@@ -150,11 +150,29 @@
   - logo do header passou a ficar em selo preto, aproximando do perfil do Instagram
   - banner movel do topo mudou do azul escuro para tom terracota
   - logo do rodape tambem passou para `ACQUAMARE`, mantendo fundo transparente
+- Checkout visual evoluido:
+  - sacola recebeu formulario de endereco com campos de entrega do Brasil
+  - sacola recebeu escolha inicial de pagamento: `pix`, `cartao` ou `whatsapp`
+  - checkout visual cria endereco em `POST /api/v1/addresses`
+  - checkout visual fecha pedido em `POST /api/v1/cart/checkout`
+  - ao finalizar, o carrinho local e limpo e o numero do pedido aparece na sacola
+- Backend recebeu metodo de pagamento no pedido:
+  - coluna `payment_method` em `orders`
+  - enum inicial com `pix`, `cartao` e `whatsapp`
+  - serializer de pedido agora retorna `payment_method`
+- Validacao feita por HTTP:
+  - cadastro de cliente com senha valida
+  - criacao de carrinho
+  - inclusao de item
+  - criacao de endereco
+  - checkout com `payment_method: pix`
+  - pedido retornou numero, status de pagamento `waiting` e total correto
 
 ## Proxima Fase Recomendada
 
-- Adicionar formulario visual de endereco no checkout.
-- Adicionar camada inicial de pagamento: escolher `pix`, `cartao` ou `whatsapp`.
+- Adicionar calculo inicial de frete por CEP ou regra fixa por estado.
+- Criar area visual `Meus pedidos` para cliente consultar pedidos feitos.
+- Evoluir pagamento de `pix`, `cartao` e `whatsapp` de escolha inicial para integracao real ou fluxo operacional.
 
 ## Insights Publicos da Marca
 

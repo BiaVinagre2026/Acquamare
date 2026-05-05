@@ -20,6 +20,12 @@ class Order < ApplicationRecord
     refunded: "refunded"
   }, default: "waiting"
 
+  enum :payment_method, {
+    pix: "pix",
+    cartao: "cartao",
+    whatsapp: "whatsapp"
+  }, default: "whatsapp"
+
   validates :number, presence: true, uniqueness: true
   validates :subtotal_cents, :shipping_cents, :discount_cents, :total_cents,
             numericality: { greater_than_or_equal_to: 0 }

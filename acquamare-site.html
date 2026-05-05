@@ -1251,6 +1251,53 @@
     color: var(--ink);
     font: inherit;
   }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .checkout-form {
+    display: grid;
+    gap: 14px;
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(14,42,58,0.12);
+  }
+  .checkout-form h4 {
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .payment-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .payment-options label {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(14,42,58,0.16);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.5);
+    color: var(--ink-soft);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .payment-options input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .payment-options label:has(input:checked) {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--cream);
+  }
   .login-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1341,6 +1388,12 @@
   .cart-actions .btn-ghost {
     border-color: rgba(14,42,58,0.22);
     color: var(--ink);
+  }
+  @media (max-width: 520px) {
+    .field-row,
+    .payment-options {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* ========= WHATSAPP CTA ========= */
@@ -2166,8 +2219,66 @@
         <div class="cart-line"><span>Frete</span><span>Calcular no checkout</span></div>
         <div class="cart-line"><span>Total</span><strong id="cart-total">R$ 0</strong></div>
       </div>
+      <form class="checkout-form" id="checkout-form">
+        <h4>Entrega</h4>
+        <div class="field">
+          <label for="checkout-recipient">Destinatário</label>
+          <input id="checkout-recipient" type="text" autocomplete="name" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="checkout-phone">Telefone</label>
+            <input id="checkout-phone" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="checkout-zip">CEP</label>
+            <input id="checkout-zip" type="text" inputmode="numeric" autocomplete="postal-code" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="checkout-street">Rua</label>
+          <input id="checkout-street" type="text" autocomplete="address-line1" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="checkout-number">Número</label>
+            <input id="checkout-number" type="text" autocomplete="address-line2" required>
+          </div>
+          <div class="field">
+            <label for="checkout-complement">Complemento</label>
+            <input id="checkout-complement" type="text">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="checkout-neighborhood">Bairro</label>
+            <input id="checkout-neighborhood" type="text" required>
+          </div>
+          <div class="field">
+            <label for="checkout-city">Cidade</label>
+            <input id="checkout-city" type="text" autocomplete="address-level2" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="checkout-state">Estado</label>
+            <input id="checkout-state" type="text" maxlength="2" autocomplete="address-level1" required>
+          </div>
+          <div class="field">
+            <label for="checkout-country">País</label>
+            <input id="checkout-country" type="text" value="Brasil" autocomplete="country-name" required>
+          </div>
+        </div>
+        <h4>Pagamento</h4>
+        <div class="payment-options" aria-label="Forma de pagamento">
+          <label><input type="radio" name="payment_method" value="pix" checked>Pix</label>
+          <label><input type="radio" name="payment_method" value="cartao">Cartão</label>
+          <label><input type="radio" name="payment_method" value="whatsapp">WhatsApp</label>
+        </div>
+        <button type="submit" class="btn btn-primary" id="checkout-submit">Finalizar compra</button>
+        <div class="form-message" id="checkout-message" aria-live="polite"></div>
+      </form>
       <div class="cart-actions">
-        <button type="button" class="btn btn-primary">Finalizar compra</button>
         <button type="button" class="btn btn-ghost" data-cart-close>Continuar comprando</button>
       </div>
     </aside>
@@ -2368,6 +2479,8 @@
     }
   };
 
+  let currentCart = null;
+
   function moneyFromCents(cents) {
     return new Intl.NumberFormat('pt-BR', {
       style: 'currency',
@@ -2401,6 +2514,8 @@
   }
 
   function updateCartUi(cart) {
+    currentCart = cart;
+
     const count = document.querySelector('#cart-count');
     const items = document.querySelector('#cart-items');
     const subtotal = document.querySelector('#cart-subtotal');
@@ -2526,12 +2641,71 @@
     message.classList.toggle('is-success', type === 'success');
   }
 
+  function setCheckoutMessage(text, type = '') {
+    const message = document.querySelector('#checkout-message');
+    if (!message) return;
+
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  function checkoutFieldValue(id) {
+    return document.querySelector(id)?.value.trim() || '';
+  }
+
+  function checkoutAddressPayload() {
+    return {
+      label: 'Principal',
+      recipient_name: checkoutFieldValue('#checkout-recipient'),
+      phone: checkoutFieldValue('#checkout-phone'),
+      zip_code: checkoutFieldValue('#checkout-zip'),
+      street: checkoutFieldValue('#checkout-street'),
+      number: checkoutFieldValue('#checkout-number'),
+      complement: checkoutFieldValue('#checkout-complement'),
+      neighborhood: checkoutFieldValue('#checkout-neighborhood'),
+      city: checkoutFieldValue('#checkout-city'),
+      state: checkoutFieldValue('#checkout-state').toUpperCase(),
+      country: checkoutFieldValue('#checkout-country') || 'Brasil',
+      default_address: true
+    };
+  }
+
+  function selectedPaymentMethod() {
+    return document.querySelector('input[name="payment_method"]:checked')?.value || 'whatsapp';
+  }
+
+  function prefillCheckoutAddress(customer) {
+    const address = customer?.default_address;
+    const values = {
+      '#checkout-recipient': address?.recipient_name || customer?.name || '',
+      '#checkout-phone': address?.phone || customer?.phone || '',
+      '#checkout-zip': address?.zip_code || '',
+      '#checkout-street': address?.street || '',
+      '#checkout-number': address?.number || '',
+      '#checkout-complement': address?.complement || '',
+      '#checkout-neighborhood': address?.neighborhood || '',
+      '#checkout-city': address?.city || '',
+      '#checkout-state': address?.state || '',
+      '#checkout-country': address?.country || 'Brasil'
+    };
+
+    Object.entries(values).forEach(([selector, value]) => {
+      const field = document.querySelector(selector);
+      if (field && !field.value) field.value = value;
+    });
+  }
+
   function updateAccountUi(customer) {
     const accountLink = document.querySelector('#account-link');
-    if (!accountLink) return;
+    if (!accountLink) {
+      prefillCheckoutAddress(customer);
+      return;
+    }
 
     accountLink.textContent = customer ? String(customer.name || 'Cliente').split(' ')[0] : 'Cliente';
     accountLink.classList.toggle('is-logged', Boolean(customer));
+    prefillCheckoutAddress(customer);
   }
 
   async function apiRequest(path, options = {}) {
@@ -2642,9 +2816,58 @@
     }
   }
 
+  async function submitCheckout(form) {
+    if (!authStore.token) {
+      setCheckoutMessage('Entre ou crie sua conta para finalizar a compra.', 'error');
+      document.querySelector('#customer-email')?.focus();
+      return;
+    }
+
+    if (!currentCart || !currentCart.items || currentCart.items.length === 0) {
+      setCheckoutMessage('Adicione uma peça antes de finalizar a compra.', 'error');
+      return;
+    }
+
+    const submitButton = document.querySelector('#checkout-submit');
+    setCheckoutMessage('Preparando seu pedido...');
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const addressPayload = await apiRequest('/addresses', {
+        method: 'POST',
+        body: JSON.stringify({ address: checkoutAddressPayload() })
+      });
+
+      const orderPayload = await apiRequest('/cart/checkout', {
+        method: 'POST',
+        headers: cartHeaders(),
+        body: JSON.stringify({
+          address_id: addressPayload.data.id,
+          payment_method: selectedPaymentMethod()
+        })
+      });
+
+      cartStore.clear();
+      updateCartUi(null);
+      form.reset();
+      const countryField = document.querySelector('#checkout-country');
+      if (countryField) countryField.value = 'Brasil';
+      setCheckoutMessage(`Pedido ${orderPayload.data.number} criado. A equipe Acquamare dará sequência ao pagamento.`, 'success');
+    } catch (error) {
+      setCheckoutMessage(error.message, 'error');
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  }
+
   document.querySelector('#cart-open')?.addEventListener('click', (event) => {
     event.preventDefault();
     openCart();
+  });
+
+  document.querySelector('#checkout-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submitCheckout(event.currentTarget);
   });
 
   document.querySelectorAll('[data-cart-close]').forEach((trigger) => {

@@ -28,6 +28,7 @@ module Api
             customer: current_customer,
             customer_snapshot: customer_snapshot,
             shipping_address: address_snapshot(@address),
+            payment_method: payment_method,
             subtotal_cents:,
             shipping_cents:,
             discount_cents:,
@@ -82,6 +83,13 @@ module Api
 
       def set_address
         @address = current_customer.customer_addresses.find(params.require(:address_id))
+      end
+
+      def payment_method
+        method = params[:payment_method].presence || "whatsapp"
+        return method if Order.payment_methods.key?(method)
+
+        raise ActionController::BadRequest, "Forma de pagamento inválida"
       end
 
       def customer_snapshot
