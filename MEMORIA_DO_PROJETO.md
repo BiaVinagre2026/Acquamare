@@ -20,7 +20,7 @@
 
 - API Rails API-only com Postgres e Redis.
 - Frontend estatico servido pela porta `3010`.
-- Docker Compose ajustado para nao expor Vite em `5173` no fluxo local padrao.
+- Docker Compose ajustado para subir o container `frontend` sem expor Vite em `5173` no host.
 - Categorias ajustadas conforme o site:
   - Biquinis
   - Maios & Bodies

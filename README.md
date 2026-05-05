@@ -25,7 +25,7 @@ Serviços:
 - Postgres: `localhost:5433`
 - Redis: `localhost:6380`
 
-O fluxo local padrao serve o site estatico pelo Rails na porta `3010`, evitando conflito com portas de frontend de outros projetos. O app Vite em `frontend/` fica reservado para deploy ou desenvolvimento isolado e pode ser iniciado com o profile `vite` quando necessario.
+O fluxo local padrao serve o site estatico pelo Rails na porta `3010`, evitando conflito com portas de frontend de outros projetos. O container `frontend` tambem sobe no Docker para manter o app Vite disponivel na rede interna, mas nao publica uma segunda porta no host.
 
 ## Deploy
 
