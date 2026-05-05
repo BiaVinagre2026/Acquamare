@@ -41,6 +41,7 @@ services:
       - "3010:3000"
     volumes:
       - ./backend:/rails
+      - ./acquamare-site.html:/acquamare-site.html:ro
     depends_on:
       postgres:
         condition: service_healthy

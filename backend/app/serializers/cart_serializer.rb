@@ -4,6 +4,7 @@ class CartSerializer
       id: cart.id,
       token: cart.token,
       status: cart.status,
+      customer_id: cart.customer_id,
       total_items: cart.total_items,
       subtotal_cents: cart.subtotal_cents,
       items: cart.cart_items.includes(product_variant: :product).map { |item| item_payload(item) }

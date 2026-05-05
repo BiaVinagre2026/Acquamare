@@ -1,10 +1,18 @@
 Rails.application.routes.draw do
+  root to: "storefront#show"
+
   namespace :api do
     namespace :v1 do
       get "health", to: "health#show"
 
       resources :categories, only: %i[index show]
       resources :products, only: %i[index show]
+      resources :homepage_sections, only: %i[index show]
+
+      post "register", to: "registrations#create"
+      post "login", to: "sessions#create"
+      get "me", to: "me#show"
+      resources :addresses, controller: :customer_addresses, only: %i[index show create update destroy]
 
       resource :cart, only: %i[show create], controller: :cart do
         post "items", to: "cart_items#create"
@@ -13,7 +21,7 @@ Rails.application.routes.draw do
         post "checkout", to: "orders#create"
       end
 
-      resources :orders, only: %i[show]
+      resources :orders, only: %i[index show]
     end
   end
 end

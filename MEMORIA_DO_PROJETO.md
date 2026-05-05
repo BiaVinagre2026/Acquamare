@@ -1,0 +1,179 @@
+# Memoria do Projeto Acquamare
+
+## Diretriz Atual
+
+- Trabalhar por fases, devagar.
+- Nao usar GitHub por enquanto.
+- Usar o site estatico `acquamare-site.html` como fonte principal de requisitos.
+- Servir o site visual em `http://localhost:3010/`.
+- Manter API em `http://localhost:3010/api/v1`.
+
+## Requisitos Confirmados
+
+- O projeto e um e-commerce.
+- Deve ter carrinho de compras.
+- Deve ter login de cliente por email e senha.
+- Campos de endereco para Brasil foram aprovados: CEP, rua, numero, complemento, bairro, cidade, estado, pais, telefone, nome do destinatario e endereco principal.
+
+## Mudancas Ja Feitas
+
+- API Rails API-only com Postgres e Redis.
+- Frontend estatico servido pela porta `3010`.
+- Categorias ajustadas conforme o site:
+  - Biquinis
+  - Maios & Bodies
+  - Saidas & Vestidos
+  - Acessorios
+- Produtos receberam `image_key` e `sort_order`.
+- `homepage_sections` criada para conteudo editavel da home.
+- `customers` preparado para login com `password_digest`, `status`, `email_verified_at` e `last_login_at`.
+- Endpoints criados:
+  - `POST /api/v1/register`
+  - `POST /api/v1/login`
+  - `GET /api/v1/me`
+- Header do site estatico recebeu botoes visuais:
+  - Entrar
+  - Carrinho com contador
+- Site estatico recebeu a primeira area visual de e-commerce:
+  - secao `#login` com formulario de e-mail e senha
+  - secao `#carrinho` com resumo de item, subtotal, frete e total
+  - contador do carrinho no header ajustado para `1` para facilitar a visualizacao
+- Fotos da vitrine e dos cards de produtos foram trocadas por imagens de moda praia/biquinis para reduzir blocos de cor sem foto.
+- Backend recebeu enderecos de cliente:
+  - tabela `customer_addresses`
+  - model `CustomerAddress`
+  - serializer `CustomerAddressSerializer`
+  - endpoints autenticados em `/api/v1/addresses`
+  - `/api/v1/me` agora retorna `default_address` quando existir
+- Validacao feita por HTTP:
+  - cadastro de cliente
+  - criacao de endereco
+  - leitura do endereco padrao pelo `/api/v1/me`
+- Checkout autenticado iniciado:
+  - `carts` agora possui `customer_id`
+  - carrinho anonimo com token pode ser associado ao cliente logado
+  - `POST /api/v1/cart/checkout` exige cliente autenticado e `address_id`
+  - pedido usa snapshot do cliente logado
+  - pedido usa snapshot do endereco salvo do cliente
+  - criado `GET /api/v1/orders` para listar pedidos do cliente logado
+  - `GET /api/v1/orders/:id` agora busca pedidos apenas do cliente logado
+- Validacao feita por HTTP:
+  - cadastro de cliente
+  - criacao de endereco
+  - criacao de carrinho autenticado
+  - inclusao de item no carrinho
+  - checkout com `address_id`
+  - listagem de pedidos do cliente
+- Login visual conectado a API:
+  - formulario `#login-form` envia para `POST /api/v1/login`
+  - token do cliente fica salvo em `localStorage` como `acquamare_customer_token`
+  - dados do cliente ficam salvos em `localStorage` como `acquamare_customer`
+  - header troca `Entrar` pelo primeiro nome do cliente logado
+  - ao recarregar a pagina, o site valida a sessao em `GET /api/v1/me`
+- Validacao feita por HTTP:
+  - `POST /api/v1/login` retornou cliente e token
+- Carrinho visual conectado a API:
+  - botoes dos produtos mudaram de `Consultar` para `Adicionar`
+  - cada botao usa `data-product-slug` para buscar produto em `GET /api/v1/products/:slug`
+  - site cria carrinho em `POST /api/v1/cart` quando necessario
+  - token do carrinho fica salvo em `localStorage` como `acquamare_cart_token`
+  - item e adicionado em `POST /api/v1/cart/items`
+  - resumo visual do carrinho atualiza quantidade, subtotal e total
+- Correcao no backend:
+  - novo item no carrinho agora entra com quantidade enviada, sem duplicar o default do banco
+  - item ja existente continua somando quantidade
+- Validacao feita por HTTP:
+  - primeiro adicionar resultou em 1 item e subtotal 39800
+  - segundo adicionar resultou em 2 itens e subtotal 79600
+- Cadastro visual conectado a API:
+  - formulario `#register-form` criado dentro da area de conta
+  - formulario envia para `POST /api/v1/register`
+  - ao cadastrar, salva token e cliente no `localStorage`
+  - header passa a exibir o primeiro nome do cliente
+  - carrinho atual e recarregado para associar ao cliente logado
+- Validacao feita por HTTP:
+  - `POST /api/v1/register` retornou cliente e token
+- Sacola lateral criada:
+  - carrinho abre em painel fixo na lateral direita
+  - botao do topo abre a sacola
+  - ao adicionar produto, a sacola abre automaticamente
+  - botao `Continuar comprando` fecha a sacola
+  - clique no fundo escuro fecha a sacola
+  - botao `Remover` apaga item do carrinho via `DELETE /api/v1/cart/items/:id`
+  - foto do item na sacola agora usa o slug do produto escolhido
+- Validacao feita por HTTP:
+  - adicionar item no carrinho resultou em 1 item
+  - remover item resultou em 0 itens e subtotal 0
+- Header ajustado:
+  - link `Acessorios` movido para a navegacao esquerda, logo depois de `Saidas`
+  - `Nossa historia` permaneceu na navegacao direita
+- Secao `Nossa historia` ajustada visualmente:
+  - padding vertical reduzido
+  - bloco `30 Veroes` diminuido
+  - coluna de texto alargada para quebrar menos linhas
+  - espacamentos internos reduzidos
+- Secao `Por mulheres` ajustada visualmente:
+  - bloco lateral esquerdo recebeu foto de moda praia
+  - imagem enquadrada como fundo com cobertura total do retangulo
+  - aplicado leve tratamento visual para harmonizar com o fundo azul da secao
+- Navegacao de categorias evoluida:
+  - links `Biquinis`, `Maios`, `Saidas` e `Acessorios` filtram a vitrine por categoria
+  - cards de categoria tambem usam a mesma navegacao
+  - produtos da vitrine agora abrem uma area visual de detalhe dentro do site
+  - adicionado card visual `Chapeu Mare` para a categoria `Acessorios`
+  - seed do backend atualizado com o produto `chapeu-mare`
+- Header ajustado visualmente:
+  - nome da loja `acquamare` aumentado
+  - links do catalogo reduzidos
+  - links `Cadastro` e `Login` adicionados ao lado de `Nossa historia`
+  - botao de WhatsApp removido do topo
+  - WhatsApp mantido no corpo da pagina e no botao flutuante
+- Ajustes baseados nos prints do Instagram:
+  - bio real incorporada ao topo: moda praia feita por mulheres, elegancia, conforto, design exclusivo e compra via WhatsApp
+  - faixa de destaques criada seguindo os highlights do perfil: WhatsApp, Lojas, Clientes, Medidas, Liquidacao, Como cuidar e Acessorios
+  - criada secao `Lojas e atendimento` com Shopping Vitoria, Shopping Praia da Costa, Guarapari Praia do Morro, Guarapari Castanheiras e Rio de Janeiro
+  - secao Instagram ajustada para citar `64.4K` seguidoras conforme print enviado
+  - site passou a refletir melhor os pilares visuais do Instagram: terracota, branco, verde, marrom, laise, acessorios e atendimento por unidade
+- Ajuste de navegacao por ancora:
+  - adicionado `scroll-padding-top` no HTML para compensar o header fixo
+  - secao `#historia` recebeu `scroll-margin-top` para nao ficar cortada ao clicar em Nossa historia
+- Ajuste do link `Cadastro`:
+  - link do header agora aponta para `#cadastro`, nao mais para `#login`
+  - formulario de novo cadastro recebeu margem de scroll para nao ficar escondido pelo header
+  - clique em Cadastro rola diretamente para `Novo cadastro` e foca no campo Nome
+- Ajuste do link `Cliente`:
+  - link do header agora abre `/#login` em nova aba
+  - texto padrao do link fica `Cliente`
+  - quando a aba abre em `#login`, o site rola para login e foca o campo de e-mail
+- Ajuste de identidade visual da logo:
+  - logo principal do header trocada para `ACQUAMARE` em caixa alta, fonte sans, fina e espacada
+  - logo do header passou a ficar em selo preto, aproximando do perfil do Instagram
+  - banner movel do topo mudou do azul escuro para tom terracota
+  - logo do rodape tambem passou para `ACQUAMARE`, mantendo fundo transparente
+
+## Proxima Fase Recomendada
+
+- Adicionar formulario visual de endereco no checkout.
+- Adicionar camada inicial de pagamento: escolher `pix`, `cartao` ou `whatsapp`.
+
+## Insights Publicos da Marca
+
+- Instagram `@acquamare_oficial`:
+  - leitura direta completa do Instagram nao ficou acessivel sem sessao
+  - relatorio publico de terceiros indica perfil com grande historico de postagens e audiencia relevante
+  - posts publicos indexados destacam `VERAO 25`, `CELEBRAR 2025`, cores de verao, estampas, detalhes de produto e descontos sazonais
+  - textos de posts encontrados valorizam `Laise Guipir`, acabamento manual, atelie, conforto e flexibilidade
+- Canais e lojas:
+  - Linktree publico da marca organiza atendimento por unidade
+  - unidades citadas: Shopping Vitoria, Shopping Praia da Costa, Guarapari Praia do Morro, Guarapari Praia das Castanheiras e Rio de Janeiro
+  - WhatsApp aparece como canal principal de atendimento por loja
+- Reputacao e posicionamento:
+  - avaliacoes publicas citam bom atendimento, qualidade, biquinis coloridos e acessorios de beachwear
+  - diretorios publicos associam a marca a moda praia, moda feminina, acessorios e atendimento em lojas fisicas
+- Ajustes recomendados para o site:
+  - trocar WhatsApp generico por selecao de unidade/loja
+  - criar secao `Lojas e atendimento` com ES e RJ
+  - reforcar produto real: estampas, cores, laise guipir, acabamento manual e atelie
+  - criar area de campanhas: `Verao 25`, `Celebrar`, descontos sazonais
+  - revisar claims ainda nao confirmados no site, especialmente `desde 1996` e `30 veroes`, antes de publicar
+  - aproximar o tom do site de uma marca varejista real com lojas fisicas, e nao apenas de uma marca editorial ficticia

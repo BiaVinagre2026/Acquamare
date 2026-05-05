@@ -1,7 +1,14 @@
 module Api
   module V1
     class OrdersController < ApplicationController
+      before_action :require_customer!
       before_action :set_cart, only: :create
+      before_action :set_address, only: :create
+
+      def index
+        orders = current_customer.orders.includes(:order_items).order(created_at: :desc)
+        render json: { data: orders.map { |order| OrderSerializer.render(order) } }
+      end
 
       def create
         if @cart.cart_items.empty?
@@ -11,11 +18,6 @@ module Api
         order = nil
 
         ActiveRecord::Base.transaction do
-          customer_attrs = customer_params
-          customer = Customer.find_or_initialize_by(email: customer_attrs[:email].to_s.downcase)
-          customer.assign_attributes(customer_attrs.merge(email: customer_attrs[:email].to_s.downcase))
-          customer.save!
-
           subtotal_cents = @cart.subtotal_cents
           shipping_cents = params.fetch(:shipping_cents, 0).to_i
           discount_cents = params.fetch(:discount_cents, 0).to_i
@@ -23,9 +25,9 @@ module Api
 
           order = Order.create!(
             cart: @cart,
-            customer:,
-            customer_snapshot: customer_params.to_h,
-            shipping_address: params.require(:shipping_address).permit!.to_h,
+            customer: current_customer,
+            customer_snapshot: customer_snapshot,
+            shipping_address: address_snapshot(@address),
             subtotal_cents:,
             shipping_cents:,
             discount_cents:,
@@ -61,7 +63,7 @@ module Api
       end
 
       def show
-        order = Order.includes(:order_items).find_by!(number: params[:id])
+        order = current_customer.orders.includes(:order_items).find_by!(number: params[:id])
         render json: { data: OrderSerializer.render(order) }
       end
 
@@ -70,10 +72,42 @@ module Api
       def set_cart
         token = request.headers["X-Cart-Token"].presence || params[:token].presence
         @cart = Cart.open.find_by!(token:)
+
+        if @cart.customer_id.nil?
+          @cart.update!(customer: current_customer)
+        elsif @cart.customer_id != current_customer.id
+          render json: { error: "Carrinho pertence a outro cliente" }, status: :forbidden
+        end
       end
 
-      def customer_params
-        params.require(:customer).permit(:name, :email, :phone)
+      def set_address
+        @address = current_customer.customer_addresses.find(params.require(:address_id))
+      end
+
+      def customer_snapshot
+        {
+          id: current_customer.id,
+          name: current_customer.name,
+          email: current_customer.email,
+          phone: current_customer.phone
+        }
+      end
+
+      def address_snapshot(address)
+        CustomerAddressSerializer.render(address).slice(
+          :id,
+          :label,
+          :recipient_name,
+          :phone,
+          :zip_code,
+          :street,
+          :number,
+          :complement,
+          :neighborhood,
+          :city,
+          :state,
+          :country
+        )
       end
     end
   end

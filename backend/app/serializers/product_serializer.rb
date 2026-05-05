@@ -9,6 +9,8 @@ class ProductSerializer
       price: product.price,
       featured: product.featured,
       badge: product.badge,
+      image_key: product.image_key,
+      sort_order: product.sort_order,
       images: product.images || [],
       swatches: product.swatches || [],
       category: product.category && CategorySerializer.render(product.category),

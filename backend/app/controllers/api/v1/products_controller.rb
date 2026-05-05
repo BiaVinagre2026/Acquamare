@@ -2,7 +2,7 @@ module Api
   module V1
     class ProductsController < ApplicationController
       def index
-        products = Product.active.includes(:category, :product_variants).order(featured: :desc, name: :asc)
+        products = Product.active.includes(:category, :product_variants).storefront_order
         products = products.featured if ActiveModel::Type::Boolean.new.cast(params[:featured])
         products = products.joins(:category).where(categories: { slug: params[:category] }) if params[:category].present?
         products = products.where("products.name ILIKE ?", "%#{params[:q]}%") if params[:q].present?

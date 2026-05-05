@@ -2,7 +2,7 @@ module Api
   module V1
     class CategoriesController < ApplicationController
       def index
-        categories = Category.order(:name)
+        categories = Category.active.storefront_order
         render json: { data: categories.map { |category| CategorySerializer.render(category) } }
       end
 

@@ -11,7 +11,11 @@
 <style>
   /* ========= RESET & BASE ========= */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 124px;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     font-family: 'Instrument Sans', sans-serif;
     background: var(--cream);
@@ -76,7 +80,7 @@
 
   /* ========= ANNOUNCEMENT ========= */
   .announcement {
-    background: var(--ink);
+    background: #C69072;
     color: var(--cream);
     padding: 10px 24px;
     text-align: center;
@@ -96,7 +100,7 @@
   .announcement-track span::after {
     content: "✶";
     margin-left: 60px;
-    color: var(--coral-soft);
+    color: var(--ink);
   }
   @keyframes marquee {
     to { transform: translateX(-50%); }
@@ -122,14 +126,19 @@
   }
   .nav-left, .nav-right {
     display: flex;
-    gap: 28px;
+    gap: 24px;
     align-items: center;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-weight: 500;
   }
   .nav-right { justify-content: flex-end; }
+  .nav-left {
+    gap: 22px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
   .nav-left a, .nav-right a { position: relative; padding-bottom: 3px; }
   .nav-left a::after, .nav-right a::after {
     content: '';
@@ -141,31 +150,43 @@
     transition: right 0.4s var(--ease);
   }
   .nav-left a:hover::after, .nav-right a:hover::after { right: 0; }
+  #account-link.is-logged {
+    color: var(--coral);
+  }
 
   .logo {
-    font-family: var(--display);
-    font-style: italic;
+    width: 150px;
+    height: 54px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    color: var(--cream);
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-style: normal;
     font-weight: 300;
-    font-size: 32px;
-    letter-spacing: 0.02em;
+    font-size: 18px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     text-align: center;
-    line-height: 1;
-    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    line-height: 1.05;
   }
   .logo small {
     display: block;
     font-family: var(--sans);
     font-style: normal;
-    font-size: 9px;
-    letter-spacing: 0.4em;
-    margin-top: 4px;
-    color: var(--ink-soft);
+    font-size: 7px;
+    letter-spacing: 0.32em;
+    margin-top: 5px;
+    color: rgba(244,235,217,0.72);
     text-transform: uppercase;
   }
 
   .nav-actions {
     display: flex;
-    gap: 20px;
+    gap: 10px;
     align-items: center;
   }
   .icon-btn {
@@ -176,6 +197,46 @@
   }
   .icon-btn:hover { background: var(--cream-2); }
   .icon-btn svg { width: 18px; height: 18px; stroke: var(--ink); }
+
+  .account-btn,
+  .cart-btn {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid rgba(14, 42, 58, 0.16);
+    border-radius: 999px;
+    background: rgba(250, 245, 234, 0.7);
+    color: var(--ink);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.3s var(--ease);
+  }
+  .account-btn:hover,
+  .cart-btn:hover {
+    background: var(--cream-2);
+    transform: translateY(-1px);
+  }
+  .cart-count {
+    min-width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--coral);
+    color: var(--cream);
+    font-size: 10px;
+    line-height: 1;
+  }
+  .account-btn.is-logged {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
 
   .wa-btn {
     display: inline-flex;
@@ -196,6 +257,7 @@
   .hamburger { display: none; }
 
   /* ========= HERO ========= */
+  /* Fase visual 1: imagem principal atualizada para validar edições no site estático. */
   .hero {
     position: relative;
     height: 92vh;
@@ -214,7 +276,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-image: url('https://images.unsplash.com/photo-1523295068005-6b1c24a44fac?w=1800&q=85&auto=format&fit=crop');
+    background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=85&auto=format&fit=crop');
     background-size: cover;
     background-position: center 30%;
     opacity: 0.85;
@@ -330,22 +392,61 @@
     50%      { transform: scaleY(1);   opacity: 0.8; }
   }
 
+  /* ========= INSTAGRAM HIGHLIGHTS ========= */
+  .ig-highlights {
+    padding: 36px 0 34px;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(14, 42, 58, 0.08);
+  }
+  .ig-highlights-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(92px, 1fr));
+    gap: 18px;
+  }
+  .ig-highlight {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .ig-highlight-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 3px solid #E2E4EA;
+    background:
+      radial-gradient(circle at center, #050505 0 48%, transparent 49%),
+      #fff;
+    box-shadow: inset 0 0 0 5px #fff;
+    color: var(--cream);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: lowercase;
+  }
+
   /* ========= HERITAGE STRIP — "30 verões" ========= */
   .heritage {
-    padding: 140px 0;
+    padding: 88px 0;
     position: relative;
     overflow: hidden;
+    scroll-margin-top: 124px;
   }
   .heritage-inner {
     max-width: var(--container);
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 80px;
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 54px;
     align-items: center;
   }
   .heritage-big {
-    font-size: clamp(140px, 22vw, 340px);
+    font-size: clamp(104px, 16vw, 260px);
     font-family: var(--display);
     font-weight: 200;
     font-style: italic;
@@ -363,7 +464,7 @@
     letter-spacing: 0.26em;
     color: var(--coral);
     text-transform: uppercase;
-    margin-top: 28px;
+    margin-top: 18px;
   }
   .heritage-big::after {
     content: '✦';
@@ -374,22 +475,22 @@
     color: var(--coral);
   }
   .heritage-text {
-    max-width: 460px;
+    max-width: 680px;
   }
   .heritage-text h2 {
-    font-size: clamp(30px, 3vw, 44px);
-    margin-bottom: 24px;
+    font-size: clamp(30px, 2.7vw, 48px);
+    margin-bottom: 22px;
     font-weight: 300;
     line-height: 1.15;
   }
   .heritage-text p {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     color: var(--ink-soft);
     font-size: 16px;
-    line-height: 1.75;
+    line-height: 1.65;
   }
   .heritage-sign {
-    margin-top: 36px;
+    margin-top: 28px;
     font-family: var(--display);
     font-style: italic;
     font-size: 22px;
@@ -460,12 +561,12 @@
   .col-card:hover .col-card-img { transform: scale(1.06); }
 
   /* Image backgrounds using Unsplash beach/fashion photos */
-  .img-1 { background-image: url('https://images.unsplash.com/photo-1583846112692-21cc7d72ce43?w=1200&q=80&auto=format&fit=crop'); background-color: #b8a589; }
-  .img-2 { background-image: url('https://images.unsplash.com/photo-1552057426-9b7f8b0715c4?w=900&q=80&auto=format&fit=crop'); background-color: #c4a084; }
-  .img-3 { background-image: url('https://images.unsplash.com/photo-1564257577-28e6e8bc8ef9?w=900&q=80&auto=format&fit=crop'); background-color: #d4b8a0; }
-  .img-4 { background-image: url('https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=900&q=80&auto=format&fit=crop'); background-color: #ae8c6e; }
-  .img-5 { background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=80&auto=format&fit=crop'); background-color: #b8a589; }
-  .img-6 { background-image: url('https://images.unsplash.com/photo-1570976447640-ac859083963f?w=900&q=80&auto=format&fit=crop'); background-color: #c4a084; }
+  .img-1 { background-image: url('https://images.unsplash.com/photo-1596755349849-04783f1cf618?w=1200&q=85&auto=format&fit=crop'); background-color: #b8a589; }
+  .img-2 { background-image: url('https://images.unsplash.com/photo-1618012715411-7273dd1a998b?w=900&q=85&auto=format&fit=crop'); background-color: #c4a084; }
+  .img-3 { background-image: url('https://images.unsplash.com/photo-1620279205059-ffa83900ff4a?w=900&q=85&auto=format&fit=crop'); background-color: #d4b8a0; }
+  .img-4 { background-image: url('https://images.unsplash.com/photo-1623544763096-a2aab6ec9622?w=900&q=85&auto=format&fit=crop'); background-color: #ae8c6e; }
+  .img-5 { background-image: url('https://images.unsplash.com/photo-1625581570286-322255c3cb7f?w=900&q=85&auto=format&fit=crop'); background-color: #b8a589; }
+  .img-6 { background-image: url('https://images.unsplash.com/photo-1628537553363-640c5da382ba?w=900&q=85&auto=format&fit=crop'); background-color: #c4a084; }
 
   .col-card-overlay {
     position: absolute;
@@ -611,7 +712,12 @@
   }
   .story-img {
     aspect-ratio: 4/5;
-    background: url('https://images.unsplash.com/photo-1612723683265-2710ad11b232?w=900&q=85&auto=format&fit=crop') center/cover, var(--sand);
+    background-image:
+      linear-gradient(180deg, rgba(9, 45, 62, 0.02), rgba(9, 45, 62, 0.22)),
+      url('https://images.unsplash.com/photo-1628537553363-640c5da382ba?w=1000&q=88&auto=format&fit=crop');
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
     background-color: #b8a589;
     position: relative;
   }
@@ -718,14 +824,15 @@
   }
   .prod:hover .prod-img { transform: scale(1.05); }
 
-  .prod-img-1 { background-image: url('https://images.unsplash.com/photo-1544441893-675973e31985?w=600&q=80&auto=format&fit=crop'); background-color: #d8c4a4; }
-  .prod-img-2 { background-image: url('https://images.unsplash.com/photo-1502726299822-6f583f972e02?w=600&q=80&auto=format&fit=crop'); background-color: #b8a589; }
-  .prod-img-3 { background-image: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80&auto=format&fit=crop'); background-color: #c4a084; }
-  .prod-img-4 { background-image: url('https://images.unsplash.com/photo-1499717134347-b0fbc89bdb6a?w=600&q=80&auto=format&fit=crop'); background-color: #9ec5c0; }
-  .prod-img-5 { background-image: url('https://images.unsplash.com/photo-1541580621-cd5ba77b1cdf?w=600&q=80&auto=format&fit=crop'); background-color: #ae8c6e; }
-  .prod-img-6 { background-image: url('https://images.unsplash.com/photo-1570976447640-ac859083963f?w=600&q=80&auto=format&fit=crop'); background-color: #d4b8a0; }
-  .prod-img-7 { background-image: url('https://images.unsplash.com/photo-1582553081914-b1b62893d170?w=600&q=80&auto=format&fit=crop'); background-color: #c4a084; }
-  .prod-img-8 { background-image: url('https://images.unsplash.com/photo-1583846112692-21cc7d72ce43?w=600&q=80&auto=format&fit=crop'); background-color: #b8a589; }
+  .prod-img-1 { background-image: url('https://images.unsplash.com/photo-1596755349849-04783f1cf618?w=700&q=85&auto=format&fit=crop'); background-color: #d8c4a4; }
+  .prod-img-2 { background-image: url('https://images.unsplash.com/photo-1618012715411-7273dd1a998b?w=700&q=85&auto=format&fit=crop'); background-color: #b8a589; }
+  .prod-img-3 { background-image: url('https://images.unsplash.com/photo-1620279205059-ffa83900ff4a?w=700&q=85&auto=format&fit=crop'); background-color: #c4a084; }
+  .prod-img-4 { background-image: url('https://images.unsplash.com/photo-1623544763096-a2aab6ec9622?w=700&q=85&auto=format&fit=crop'); background-color: #9ec5c0; }
+  .prod-img-5 { background-image: url('https://images.unsplash.com/photo-1625581570286-322255c3cb7f?w=700&q=85&auto=format&fit=crop'); background-color: #ae8c6e; }
+  .prod-img-6 { background-image: url('https://images.unsplash.com/photo-1628537553363-640c5da382ba?w=700&q=85&auto=format&fit=crop'); background-color: #d4b8a0; }
+  .prod-img-7 { background-image: url('https://images.unsplash.com/photo-1520065949650-380765513210?w=700&q=85&auto=format&fit=crop'); background-color: #c4a084; }
+  .prod-img-8 { background-image: url('https://images.unsplash.com/photo-1551974531-59ee6134d188?w=700&q=85&auto=format&fit=crop'); background-color: #b8a589; }
+  .prod-img-9 { background-image: url('https://images.unsplash.com/photo-1601924287811-e34de5d17476?w=700&q=85&auto=format&fit=crop'); background-color: #d8c4a4; }
 
   .prod-badge {
     position: absolute;
@@ -761,6 +868,7 @@
   }
   .prod:hover .prod-quick { transform: translateY(0); }
   .prod-quick svg { width: 13px; height: 13px; fill: currentColor; }
+  .prod.is-hidden { display: none; }
 
   .prod-name {
     font-family: var(--display);
@@ -770,6 +878,11 @@
     margin-bottom: 2px;
     font-variation-settings: "opsz" 144;
   }
+  .prod-name-link {
+    display: inline-block;
+    transition: color 0.3s var(--ease);
+  }
+  .prod:hover .prod-name-link { color: var(--coral); }
   .prod-meta {
     display: flex;
     justify-content: space-between;
@@ -791,6 +904,73 @@
     border-radius: 50%;
     border: 1px solid rgba(14,42,58,0.2);
   }
+
+  .product-detail {
+    padding: 120px 0;
+    background: var(--white-warm);
+  }
+  .product-detail[hidden] { display: none; }
+  .product-detail-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(320px, 0.9fr) minmax(320px, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .product-detail-img {
+    aspect-ratio: 4/5;
+    background: var(--sand) center/cover no-repeat;
+  }
+  .product-detail-body .eyebrow { color: var(--coral); margin-bottom: 16px; }
+  .product-detail-body h2 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(42px, 5vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    font-variation-settings: "opsz" 144, "SOFT" 60;
+  }
+  .product-detail-price {
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .product-detail-description {
+    max-width: 560px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+  .product-detail-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .detail-add,
+  .detail-back {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: all 0.3s var(--ease);
+  }
+  .detail-add {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .detail-back {
+    border: 1px solid rgba(14, 42, 58, 0.16);
+    color: var(--ink);
+  }
+  .detail-add:hover,
+  .detail-back:hover { transform: translateY(-1px); }
 
   /* ========= JOURNAL ========= */
   .journal {
@@ -910,6 +1090,259 @@
   .insta-img-5 { background-image: url('https://images.unsplash.com/photo-1570976447640-ac859083963f?w=500&q=80&auto=format&fit=crop'); background-color: #ae8c6e; }
   .insta-img-6 { background-image: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500&q=80&auto=format&fit=crop'); background-color: #9ec5c0; }
 
+  /* ========= LOJAS ========= */
+  .stores {
+    padding: 110px 0;
+    background: var(--cream-2);
+  }
+  .stores-grid {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .stores-copy h3 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(38px, 5vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin: 16px 0 22px;
+  }
+  .stores-copy h3 em {
+    color: var(--coral);
+    font-style: italic;
+  }
+  .stores-copy p {
+    max-width: 520px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .store-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .store-card {
+    min-height: 132px;
+    padding: 22px;
+    background: rgba(250, 245, 234, 0.72);
+    border: 1px solid rgba(14, 42, 58, 0.1);
+  }
+  .store-card h4 {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .store-card p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ========= LOGIN E CARRINHO ========= */
+  .shop-flow {
+    padding: 120px 24px;
+    background: var(--cream);
+  }
+  .shop-flow-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 760px);
+    gap: 44px;
+    align-items: start;
+  }
+  .login-panel,
+  .cart-preview {
+    background: var(--cream-2);
+    border: 1px solid rgba(14,42,58,0.1);
+    border-radius: 8px;
+    padding: 34px;
+  }
+  .cart-preview {
+    width: min(460px, calc(100vw - 28px));
+    max-height: calc(100vh - 28px);
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 180;
+    overflow: auto;
+    transform: translateX(calc(100% + 24px));
+    transition: transform 0.45s var(--ease);
+    box-shadow: var(--shadow-soft);
+  }
+  .cart-preview.is-open {
+    transform: translateX(0);
+  }
+  .cart-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 170;
+    background: rgba(14,42,58,0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease);
+  }
+  .cart-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .cart-drawer-head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .cart-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(14,42,58,0.08);
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .login-panel h3,
+  .cart-preview h3 {
+    font-family: var(--display);
+    font-weight: 250;
+    font-size: clamp(34px, 4vw, 58px);
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .login-panel p,
+  .cart-preview p {
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .login-form {
+    display: grid;
+    gap: 14px;
+  }
+  .register-form {
+    display: grid;
+    gap: 14px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(14,42,58,0.12);
+    scroll-margin-top: 132px;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .field input {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid rgba(14,42,58,0.16);
+    border-radius: 6px;
+    padding: 0 14px;
+    background: rgba(255,255,255,0.62);
+    color: var(--ink);
+    font: inherit;
+  }
+  .login-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .login-actions .link-more {
+    font-size: 11px;
+  }
+  .form-message {
+    min-height: 22px;
+    margin-top: 8px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .form-message.is-error {
+    color: var(--coral);
+  }
+  .form-message.is-success {
+    color: var(--ink);
+  }
+  .cart-item {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 18px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(14,42,58,0.12);
+  }
+  .cart-empty {
+    padding: 22px 0;
+    color: var(--ink-soft);
+    font-size: 14px;
+    border-top: 1px solid rgba(14,42,58,0.12);
+    border-bottom: 1px solid rgba(14,42,58,0.12);
+  }
+  .cart-thumb {
+    aspect-ratio: 3 / 4;
+    border-radius: 6px;
+    background-image: url('https://images.unsplash.com/photo-1596755349849-04783f1cf618?w=300&q=85&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+  }
+  .cart-item h4 {
+    font-size: 17px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .cart-item span {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .cart-remove {
+    margin-top: 8px;
+    color: var(--coral);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .cart-totals {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .cart-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .cart-line strong {
+    color: var(--ink);
+    font-size: 18px;
+  }
+  .cart-preview .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .cart-actions {
+    display: grid;
+    gap: 12px;
+  }
+  .cart-actions .btn-ghost {
+    border-color: rgba(14,42,58,0.22);
+    color: var(--ink);
+  }
+
   /* ========= WHATSAPP CTA ========= */
   .wa-cta {
     padding: 140px 0;
@@ -997,7 +1430,20 @@
     grid-template-columns: 2fr 1fr 1fr 1fr 1.3fr;
     gap: 60px;
   }
-  .footer-brand .logo { text-align: left; color: var(--cream); }
+  .footer-brand .logo {
+    width: auto;
+    height: auto;
+    display: inline-block;
+    background: transparent;
+    border-radius: 0;
+    text-align: left;
+    color: var(--cream);
+    font-size: 18px;
+    letter-spacing: 0.18em;
+  }
+  .footer-brand .logo small {
+    color: rgba(244,235,217,0.58);
+  }
   .footer-brand p {
     margin-top: 20px;
     max-width: 280px;
@@ -1134,9 +1580,13 @@
     .col-card:not(.col-card-large) { aspect-ratio: 3/4; }
     .cat-grid { grid-template-columns: repeat(2, 1fr); }
     .prod-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-detail-inner { grid-template-columns: 1fr; gap: 36px; }
     .insta-grid { grid-template-columns: repeat(3, 1fr); }
     .journal-grid { grid-template-columns: 1fr; }
     .story-inner { grid-template-columns: 1fr; gap: 40px; }
+    .shop-flow-inner { grid-template-columns: 1fr; }
+    .ig-highlights-inner { grid-template-columns: repeat(4, minmax(92px, 1fr)); }
+    .stores-grid { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
   }
   @media (max-width: 768px) {
@@ -1158,8 +1608,10 @@
     .hero-content { padding: 0 20px 60px; }
     .hero-scroll { display: none; }
     .heritage { padding: 80px 0; }
-    .collection, .categories, .story, .showcase, .journal, .insta, .wa-cta { padding: 80px 0; }
+    .collection, .categories, .story, .showcase, .journal, .insta, .stores, .shop-flow, .wa-cta { padding: 80px 0; }
     .section-head { flex-direction: column; align-items: flex-start; }
+    .ig-highlights-inner { grid-template-columns: repeat(2, minmax(92px, 1fr)); }
+    .store-list { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr; gap: 40px; }
     .wa-btn span { display: none; }
     .wa-btn { padding: 10px 12px; }
@@ -1175,14 +1627,14 @@
 <!-- ============== ANNOUNCEMENT ============== -->
 <div class="announcement">
   <div class="announcement-track">
-    <span>Entregamos para todo o Brasil</span>
-    <span>Novas chegadas · Alto Verão 26</span>
-    <span>Personal shopper via WhatsApp</span>
-    <span>Há 30 verões desenhando a praia brasileira</span>
-    <span>Entregamos para todo o Brasil</span>
-    <span>Novas chegadas · Alto Verão 26</span>
-    <span>Personal shopper via WhatsApp</span>
-    <span>Há 30 verões desenhando a praia brasileira</span>
+    <span>Moda praia feita por mulheres, para mulheres</span>
+    <span>Compras através do WhatsApp</span>
+    <span>Elegância, conforto e design exclusivo há 30 verões</span>
+    <span>Lojas no Espírito Santo e Rio de Janeiro</span>
+    <span>Moda praia feita por mulheres, para mulheres</span>
+    <span>Compras através do WhatsApp</span>
+    <span>Elegância, conforto e design exclusivo há 30 verões</span>
+    <span>Lojas no Espírito Santo e Rio de Janeiro</span>
   </div>
 </div>
 
@@ -1191,9 +1643,10 @@
   <div class="nav-wrap">
     <nav class="nav-left">
       <a href="#colecao">Coleção</a>
-      <a href="#biquinis">Biquínis</a>
-      <a href="#maios">Maiôs</a>
-      <a href="#saidas">Saídas</a>
+      <a href="#biquinis" data-category-link="biquinis">Biquínis</a>
+      <a href="#maios" data-category-link="maios">Maiôs</a>
+      <a href="#saidas" data-category-link="saidas">Saídas</a>
+      <a href="#acessorios" data-category-link="acessorios">Acessórios</a>
     </nav>
 
     <div class="hamburger" aria-label="Menu">
@@ -1201,21 +1654,19 @@
     </div>
 
     <a href="#" class="logo">
-      acquamare
+      ACQUAMARE
       <small>moda praia · desde 1996</small>
     </a>
 
     <div class="nav-right">
-      <a href="#acessorios">Acessórios</a>
       <a href="#historia">Nossa história</a>
+      <a href="#cadastro">Cadastro</a>
+      <a href="/#login" id="account-link" target="_blank" rel="noopener">Cliente</a>
       <div class="nav-actions">
         <button class="icon-btn" aria-label="Buscar">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
         </button>
-        <a href="https://wa.me/5500000000000" class="wa-btn" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          <span>WhatsApp</span>
-        </a>
+        <a href="#carrinho" class="cart-btn" id="cart-open">Carrinho <span class="cart-count" id="cart-count">0</span></a>
       </div>
     </div>
   </div>
@@ -1225,13 +1676,13 @@
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">ALTO VERÃO 26 · COLEÇÃO AQUAMARINA</div>
+    <div class="hero-eyebrow">MODA PRAIA · DESIGN EXCLUSIVO · HÁ 30 VERÕES</div>
     <h1 class="display hero-title">
       O mar que veste<br>
       quem <em>somos</em>.
     </h1>
     <p class="hero-sub">
-      Moda praia feita por mulheres, para mulheres. Caimentos pensados para corpos reais, estampas que trazem o Brasil no tecido, peças que resistem a trinta verões de memórias.
+      Elegância, conforto e design exclusivo em biquínis, maiôs, saídas e acessórios. Compras online com atendimento pelo WhatsApp e consultoria Acquamare.
     </p>
     <div class="hero-ctas">
       <a href="#colecao" class="btn btn-primary">Explorar coleção →</a>
@@ -1239,6 +1690,19 @@
     </div>
   </div>
   <div class="hero-scroll">scroll ↓</div>
+</section>
+
+<!-- ============== INSTAGRAM HIGHLIGHTS ============== -->
+<section class="ig-highlights" aria-label="Destaques Acquamare">
+  <div class="ig-highlights-inner">
+    <a href="#atendimento" class="ig-highlight"><span class="ig-highlight-icon">whatsapp</span><span>WhatsApp</span></a>
+    <a href="#lojas" class="ig-highlight"><span class="ig-highlight-icon">lojas</span><span>Lojas</span></a>
+    <a href="#instagram" class="ig-highlight"><span class="ig-highlight-icon">clientes</span><span>Clientes</span></a>
+    <a href="#medidas" class="ig-highlight"><span class="ig-highlight-icon">medidas</span><span>Medidas</span></a>
+    <a href="#colecao" class="ig-highlight"><span class="ig-highlight-icon">sale</span><span>Liquidação</span></a>
+    <a href="#cuidados" class="ig-highlight"><span class="ig-highlight-icon">cuidar</span><span>Como cuidar</span></a>
+    <a href="#acessorios" class="ig-highlight" data-category-link="acessorios"><span class="ig-highlight-icon">acess.</span><span>Acessórios</span></a>
+  </div>
 </section>
 
 <!-- ============== HERITAGE 30 ============== -->
@@ -1323,28 +1787,28 @@
   </div>
 
   <div class="cat-grid">
-    <a href="#biquinis" class="cat reveal">
+    <a href="#biquinis" class="cat reveal" data-category-link="biquinis">
       <div class="cat-img cat-img-biquinis"></div>
       <div class="cat-label">
         <h5>Biquínis</h5>
         <span>42 peças</span>
       </div>
     </a>
-    <a href="#maios" class="cat reveal">
+    <a href="#maios" class="cat reveal" data-category-link="maios">
       <div class="cat-img cat-img-maios"></div>
       <div class="cat-label">
         <h5>Maiôs & Bodies</h5>
         <span>28 peças</span>
       </div>
     </a>
-    <a href="#saidas" class="cat reveal">
+    <a href="#saidas" class="cat reveal" data-category-link="saidas">
       <div class="cat-img cat-img-saidas"></div>
       <div class="cat-label">
         <h5>Saídas & Vestidos</h5>
         <span>34 peças</span>
       </div>
     </a>
-    <a href="#acessorios" class="cat reveal">
+    <a href="#acessorios" class="cat reveal" data-category-link="acessorios">
       <div class="cat-img cat-img-acess"></div>
       <div class="cat-label">
         <h5>Acessórios</h5>
@@ -1381,16 +1845,16 @@
   </div>
 
   <div class="prod-grid">
-    <div class="prod reveal">
+    <div class="prod reveal" data-product-card data-product-slug="biquini-atlantida" data-category="biquinis">
       <div class="prod-img-wrap">
         <span class="prod-badge new">Novo</span>
         <div class="prod-img prod-img-1"></div>
-        <a href="https://wa.me/5500000000000" class="prod-quick">
+        <a href="#carrinho" class="prod-quick" data-add-to-cart data-product-slug="biquini-atlantida">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-          Consultar
+          Adicionar
         </a>
       </div>
-      <h4 class="prod-name">Biquíni Atlântida</h4>
+      <h4 class="prod-name"><a href="#produto/biquini-atlantida" class="prod-name-link" data-product-link="biquini-atlantida">Biquíni Atlântida</a></h4>
       <div class="prod-meta">
         <span class="prod-price">R$ 398</span>
         <div class="prod-swatches">
@@ -1401,15 +1865,15 @@
       </div>
     </div>
 
-    <div class="prod reveal">
+    <div class="prod reveal" data-product-card data-product-slug="maio-ilhabela" data-category="maios">
       <div class="prod-img-wrap">
         <div class="prod-img prod-img-2"></div>
-        <a href="https://wa.me/5500000000000" class="prod-quick">
+        <a href="#carrinho" class="prod-quick" data-add-to-cart data-product-slug="maio-ilhabela">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-          Consultar
+          Adicionar
         </a>
       </div>
-      <h4 class="prod-name">Maiô Ilhabela</h4>
+      <h4 class="prod-name"><a href="#produto/maio-ilhabela" class="prod-name-link" data-product-link="maio-ilhabela">Maiô Ilhabela</a></h4>
       <div class="prod-meta">
         <span class="prod-price">R$ 520</span>
         <div class="prod-swatches">
@@ -1419,16 +1883,16 @@
       </div>
     </div>
 
-    <div class="prod reveal">
+    <div class="prod reveal" data-product-card data-product-slug="saida-chemisier-buzios" data-category="saidas">
       <div class="prod-img-wrap">
         <span class="prod-badge">Best seller</span>
         <div class="prod-img prod-img-3"></div>
-        <a href="https://wa.me/5500000000000" class="prod-quick">
+        <a href="#carrinho" class="prod-quick" data-add-to-cart data-product-slug="saida-chemisier-buzios">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-          Consultar
+          Adicionar
         </a>
       </div>
-      <h4 class="prod-name">Saída Chemisier Búzios</h4>
+      <h4 class="prod-name"><a href="#produto/saida-chemisier-buzios" class="prod-name-link" data-product-link="saida-chemisier-buzios">Saída Chemisier Búzios</a></h4>
       <div class="prod-meta">
         <span class="prod-price">R$ 620</span>
         <div class="prod-swatches">
@@ -1438,15 +1902,15 @@
       </div>
     </div>
 
-    <div class="prod reveal">
+    <div class="prod reveal" data-product-card data-product-slug="biquini-recife" data-category="biquinis">
       <div class="prod-img-wrap">
         <div class="prod-img prod-img-4"></div>
-        <a href="https://wa.me/5500000000000" class="prod-quick">
+        <a href="#carrinho" class="prod-quick" data-add-to-cart data-product-slug="biquini-recife">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-          Consultar
+          Adicionar
         </a>
       </div>
-      <h4 class="prod-name">Biquíni Recife</h4>
+      <h4 class="prod-name"><a href="#produto/biquini-recife" class="prod-name-link" data-product-link="biquini-recife">Biquíni Recife</a></h4>
       <div class="prod-meta">
         <span class="prod-price">R$ 428</span>
         <div class="prod-swatches">
@@ -1456,15 +1920,15 @@
       </div>
     </div>
 
-    <div class="prod reveal">
+    <div class="prod reveal" data-product-card data-product-slug="biquini-noronha" data-category="biquinis">
       <div class="prod-img-wrap">
         <div class="prod-img prod-img-5"></div>
-        <a href="https://wa.me/5500000000000" class="prod-quick">
+        <a href="#carrinho" class="prod-quick" data-add-to-cart data-product-slug="biquini-noronha">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-          Consultar
+          Adicionar
         </a>
       </div>
-      <h4 class="prod-name">Biquíni Noronha</h4>
+      <h4 class="prod-name"><a href="#produto/biquini-noronha" class="prod-name-link" data-product-link="biquini-noronha">Biquíni Noronha</a></h4>
       <div class="prod-meta">
         <span class="prod-price">R$ 378</span>
         <div class="prod-swatches">
@@ -1474,16 +1938,16 @@
       </div>
     </div>
 
-    <div class="prod reveal">
+    <div class="prod reveal" data-product-card data-product-slug="maio-copacabana" data-category="maios">
       <div class="prod-img-wrap">
         <span class="prod-badge new">Novo</span>
         <div class="prod-img prod-img-6"></div>
-        <a href="https://wa.me/5500000000000" class="prod-quick">
+        <a href="#carrinho" class="prod-quick" data-add-to-cart data-product-slug="maio-copacabana">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-          Consultar
+          Adicionar
         </a>
       </div>
-      <h4 class="prod-name">Maiô Copacabana</h4>
+      <h4 class="prod-name"><a href="#produto/maio-copacabana" class="prod-name-link" data-product-link="maio-copacabana">Maiô Copacabana</a></h4>
       <div class="prod-meta">
         <span class="prod-price">R$ 560</span>
         <div class="prod-swatches">
@@ -1492,15 +1956,15 @@
       </div>
     </div>
 
-    <div class="prod reveal">
+    <div class="prod reveal" data-product-card data-product-slug="kaftan-trancoso" data-category="saidas">
       <div class="prod-img-wrap">
         <div class="prod-img prod-img-7"></div>
-        <a href="https://wa.me/5500000000000" class="prod-quick">
+        <a href="#carrinho" class="prod-quick" data-add-to-cart data-product-slug="kaftan-trancoso">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-          Consultar
+          Adicionar
         </a>
       </div>
-      <h4 class="prod-name">Kaftan Trancoso</h4>
+      <h4 class="prod-name"><a href="#produto/kaftan-trancoso" class="prod-name-link" data-product-link="kaftan-trancoso">Kaftan Trancoso</a></h4>
       <div class="prod-meta">
         <span class="prod-price">R$ 690</span>
         <div class="prod-swatches">
@@ -1511,22 +1975,58 @@
       </div>
     </div>
 
-    <div class="prod reveal">
+    <div class="prod reveal" data-product-card data-product-slug="biquini-jericoacoara" data-category="biquinis">
       <div class="prod-img-wrap">
         <span class="prod-badge">Best seller</span>
         <div class="prod-img prod-img-8"></div>
-        <a href="https://wa.me/5500000000000" class="prod-quick">
+        <a href="#carrinho" class="prod-quick" data-add-to-cart data-product-slug="biquini-jericoacoara">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-          Consultar
+          Adicionar
         </a>
       </div>
-      <h4 class="prod-name">Biquíni Jericoacoara</h4>
+      <h4 class="prod-name"><a href="#produto/biquini-jericoacoara" class="prod-name-link" data-product-link="biquini-jericoacoara">Biquíni Jericoacoara</a></h4>
       <div class="prod-meta">
         <span class="prod-price">R$ 418</span>
         <div class="prod-swatches">
           <span class="swatch" style="background:#D8C4A4"></span>
           <span class="swatch" style="background:#9EC5C0"></span>
         </div>
+      </div>
+    </div>
+
+    <div class="prod reveal" data-product-card data-product-slug="chapeu-mare" data-category="acessorios">
+      <div class="prod-img-wrap">
+        <span class="prod-badge new">Novo</span>
+        <div class="prod-img prod-img-9"></div>
+        <a href="#carrinho" class="prod-quick" data-add-to-cart data-product-slug="chapeu-mare">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Adicionar
+        </a>
+      </div>
+      <h4 class="prod-name"><a href="#produto/chapeu-mare" class="prod-name-link" data-product-link="chapeu-mare">Chapéu Maré</a></h4>
+      <div class="prod-meta">
+        <span class="prod-price">R$ 260</span>
+        <div class="prod-swatches">
+          <span class="swatch" style="background:#F4EBD9"></span>
+          <span class="swatch" style="background:#B89762"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PRODUCT DETAIL ============== -->
+<section class="product-detail" id="produto-detalhe" hidden>
+  <div class="product-detail-inner">
+    <div class="product-detail-img" id="product-detail-img"></div>
+    <div class="product-detail-body">
+      <div class="eyebrow" id="product-detail-category">Produto</div>
+      <h2 id="product-detail-name">Produto Acquamare</h2>
+      <div class="product-detail-price" id="product-detail-price">R$ 0</div>
+      <p class="product-detail-description" id="product-detail-description"></p>
+      <div class="product-detail-actions">
+        <button type="button" class="detail-add" id="product-detail-add">Adicionar à sacola</button>
+        <a href="#biquinis" class="detail-back" id="product-detail-back" data-category-link="biquinis">Voltar para vitrine</a>
       </div>
     </div>
   </div>
@@ -1564,12 +2064,31 @@
   </div>
 </section>
 
+<!-- ============== LOJAS ============== -->
+<section class="stores" id="lojas">
+  <div class="stores-grid">
+    <div class="stores-copy reveal">
+      <div class="eyebrow eyebrow-gold">Lojas e atendimento</div>
+      <h3>Compre pelo <em>WhatsApp</em><br>ou visite uma loja.</h3>
+      <p>A Acquamare atende online e em unidades físicas. Escolha a loja mais próxima para falar com uma consultora, conferir medidas, reservar peças e receber ajuda para montar sua mala de praia.</p>
+    </div>
+    <div class="store-list">
+      <div class="store-card reveal"><h4>Shopping Vitória</h4><p>Atendimento Acquamare no Espírito Santo para compras, medidas e retirada em loja.</p></div>
+      <div class="store-card reveal"><h4>Shopping Praia da Costa</h4><p>Moda praia, acessórios e consultoria para escolher tamanho, cor e modelo.</p></div>
+      <div class="store-card reveal"><h4>Guarapari Praia do Morro</h4><p>Loja para verão, férias e compras rápidas no litoral capixaba.</p></div>
+      <div class="store-card reveal"><h4>Guarapari Castanheiras</h4><p>Atendimento local para biquínis, maiôs, saídas e acessórios.</p></div>
+      <div class="store-card reveal"><h4>Rio de Janeiro</h4><p>Unidade de atendimento para clientes Acquamare no RJ.</p></div>
+      <div class="store-card reveal" id="medidas"><h4>Medidas e cuidados</h4><p id="cuidados">A consultora orienta tamanho, troca, conservação, lavagem e combinação das peças.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============== INSTAGRAM ============== -->
-<section class="insta">
+<section class="insta" id="instagram">
   <div class="insta-head">
-    <div class="eyebrow" style="margin-bottom:18px;">Siga-nos no Instagram</div>
+    <div class="eyebrow" style="margin-bottom:18px;">64.4K clientes e seguidoras</div>
     <a href="https://www.instagram.com/acquamare_oficial/" class="handle">acquamare_oficial</a>
-    <p>Compartilhe seu verão usando <strong>#acquamare</strong> e <strong>#30veroesdeelegancia</strong></p>
+    <p>Estampas, laise, acessórios, provador, bastidores e novidades da marca.</p>
   </div>
 
   <div class="insta-grid">
@@ -1582,8 +2101,83 @@
   </div>
 </section>
 
+<!-- ============== LOGIN E CARRINHO ============== -->
+<section class="shop-flow" id="login">
+  <div class="shop-flow-inner">
+    <div class="login-panel reveal">
+      <div class="eyebrow" style="margin-bottom:14px;">Minha conta</div>
+      <h3>Entre para comprar.</h3>
+      <p>Acesse sua conta para salvar endereço, acompanhar pedidos e finalizar a compra com atendimento Acquamare.</p>
+      <form class="login-form" id="login-form">
+        <div class="field">
+          <label for="customer-email">E-mail</label>
+          <input id="customer-email" type="email" placeholder="cliente@email.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="customer-password">Senha</label>
+          <input id="customer-password" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+        </div>
+        <div class="login-actions">
+          <button type="submit" class="btn btn-primary" id="login-submit">Entrar</button>
+          <a href="#cadastro" class="link-more">Criar cadastro →</a>
+        </div>
+        <div class="form-message" id="login-message" aria-live="polite"></div>
+      </form>
+
+      <form class="register-form" id="register-form">
+        <div class="eyebrow" id="cadastro">Novo cadastro</div>
+        <div class="field">
+          <label for="register-name">Nome</label>
+          <input id="register-name" type="text" placeholder="Seu nome" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="register-email">E-mail</label>
+          <input id="register-email" type="email" placeholder="cliente@email.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="register-phone">Telefone</label>
+          <input id="register-phone" type="tel" placeholder="(11) 99999-8888" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="register-password">Senha</label>
+          <input id="register-password" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
+        </div>
+        <div class="login-actions">
+          <button type="submit" class="btn btn-primary" id="register-submit">Cadastrar</button>
+        </div>
+        <div class="form-message" id="register-message" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <aside class="cart-preview" id="carrinho" aria-label="Sacola de compras">
+      <div class="cart-drawer-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:14px;">Carrinho</div>
+          <h3>Sacola Acquamare.</h3>
+        </div>
+        <button type="button" class="cart-close" aria-label="Fechar sacola" data-cart-close>×</button>
+      </div>
+      <p id="cart-message">Adicione uma peça da vitrine para montar sua sacola.</p>
+      <div id="cart-items">
+        <div class="cart-empty">Sua sacola ainda está vazia.</div>
+      </div>
+      <div class="cart-totals" id="cart-totals">
+        <div class="cart-line"><span>Subtotal</span><strong id="cart-subtotal">R$ 0</strong></div>
+        <div class="cart-line"><span>Frete</span><span>Calcular no checkout</span></div>
+        <div class="cart-line"><span>Total</span><strong id="cart-total">R$ 0</strong></div>
+      </div>
+      <div class="cart-actions">
+        <button type="button" class="btn btn-primary">Finalizar compra</button>
+        <button type="button" class="btn btn-ghost" data-cart-close>Continuar comprando</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="cart-backdrop" id="cart-backdrop" data-cart-close></div>
+
 <!-- ============== WHATSAPP CTA ============== -->
-<section class="wa-cta">
+<section class="wa-cta" id="atendimento">
   <div class="wa-cta-inner">
     <div class="eyebrow">Atendimento personalizado</div>
     <h2 class="display">Escolha com<br>uma <em>consultora</em>.</h2>
@@ -1599,7 +2193,7 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="#" class="logo">acquamare<small>moda praia · desde 1996</small></a>
+      <a href="#" class="logo">ACQUAMARE<small>moda praia · desde 1996</small></a>
       <p>Há 30 verões desenhando elegância, conforto e exclusividade para a mulher brasileira. Feito por mulheres, para mulheres.</p>
       <div class="social-row">
         <a href="https://www.instagram.com/acquamare_oficial/" aria-label="Instagram">
@@ -1678,6 +2272,533 @@
 </a>
 
 <script>
+  const API_BASE_URL = '/api/v1';
+
+  const authStore = {
+    get token() {
+      return localStorage.getItem('acquamare_customer_token');
+    },
+    setSession(token, customer) {
+      localStorage.setItem('acquamare_customer_token', token);
+      localStorage.setItem('acquamare_customer', JSON.stringify(customer));
+    },
+    clear() {
+      localStorage.removeItem('acquamare_customer_token');
+      localStorage.removeItem('acquamare_customer');
+    },
+    get customer() {
+      const rawCustomer = localStorage.getItem('acquamare_customer');
+      if (!rawCustomer) return null;
+
+      try {
+        return JSON.parse(rawCustomer);
+      } catch {
+        return null;
+      }
+    }
+  };
+
+  const cartStore = {
+    get token() {
+      return localStorage.getItem('acquamare_cart_token');
+    },
+    setToken(token) {
+      if (token) localStorage.setItem('acquamare_cart_token', token);
+    },
+    clear() {
+      localStorage.removeItem('acquamare_cart_token');
+    }
+  };
+
+  const PRODUCT_IMAGE_BY_SLUG = {
+    'biquini-atlantida': 'https://images.unsplash.com/photo-1596755349849-04783f1cf618?w=300&q=85&auto=format&fit=crop',
+    'maio-ilhabela': 'https://images.unsplash.com/photo-1618012715411-7273dd1a998b?w=300&q=85&auto=format&fit=crop',
+    'saida-chemisier-buzios': 'https://images.unsplash.com/photo-1620279205059-ffa83900ff4a?w=300&q=85&auto=format&fit=crop',
+    'biquini-recife': 'https://images.unsplash.com/photo-1623544763096-a2aab6ec9622?w=300&q=85&auto=format&fit=crop',
+    'biquini-noronha': 'https://images.unsplash.com/photo-1625581570286-322255c3cb7f?w=300&q=85&auto=format&fit=crop',
+    'maio-copacabana': 'https://images.unsplash.com/photo-1628537553363-640c5da382ba?w=300&q=85&auto=format&fit=crop',
+    'kaftan-trancoso': 'https://images.unsplash.com/photo-1520065949650-380765513210?w=300&q=85&auto=format&fit=crop',
+    'biquini-jericoacoara': 'https://images.unsplash.com/photo-1551974531-59ee6134d188?w=300&q=85&auto=format&fit=crop',
+    'chapeu-mare': 'https://images.unsplash.com/photo-1601924287811-e34de5d17476?w=300&q=85&auto=format&fit=crop'
+  };
+
+  const PRODUCT_DETAIL_IMAGE_BY_SLUG = {
+    'biquini-atlantida': 'https://images.unsplash.com/photo-1596755349849-04783f1cf618?w=1000&q=88&auto=format&fit=crop',
+    'maio-ilhabela': 'https://images.unsplash.com/photo-1618012715411-7273dd1a998b?w=1000&q=88&auto=format&fit=crop',
+    'saida-chemisier-buzios': 'https://images.unsplash.com/photo-1620279205059-ffa83900ff4a?w=1000&q=88&auto=format&fit=crop',
+    'biquini-recife': 'https://images.unsplash.com/photo-1623544763096-a2aab6ec9622?w=1000&q=88&auto=format&fit=crop',
+    'biquini-noronha': 'https://images.unsplash.com/photo-1625581570286-322255c3cb7f?w=1000&q=88&auto=format&fit=crop',
+    'maio-copacabana': 'https://images.unsplash.com/photo-1628537553363-640c5da382ba?w=1000&q=88&auto=format&fit=crop',
+    'kaftan-trancoso': 'https://images.unsplash.com/photo-1520065949650-380765513210?w=1000&q=88&auto=format&fit=crop',
+    'biquini-jericoacoara': 'https://images.unsplash.com/photo-1551974531-59ee6134d188?w=1000&q=88&auto=format&fit=crop',
+    'chapeu-mare': 'https://images.unsplash.com/photo-1601924287811-e34de5d17476?w=1000&q=88&auto=format&fit=crop'
+  };
+
+  const CATEGORY_CONTENT = {
+    biquinis: {
+      eyebrow: 'Biquínis',
+      title: 'Biquínis <em>para viver</em><br>o verão',
+      text: 'Modelagens elegantes, cores solares e peças pensadas para acompanhar praia, piscina e viagem.'
+    },
+    maios: {
+      eyebrow: 'Maiôs',
+      title: 'Maiôs <em>com presença</em><br>de resort',
+      text: 'Peças inteiras com acabamento confortável, recortes limpos e leitura sofisticada.'
+    },
+    saidas: {
+      eyebrow: 'Saídas',
+      title: 'Saídas <em>leves</em><br>para depois do mar',
+      text: 'Chemisiers, kaftans e sobreposições para transformar o beachwear em look completo.'
+    },
+    acessorios: {
+      eyebrow: 'Acessórios',
+      title: 'Acessórios <em>para finalizar</em><br>a produção',
+      text: 'Itens de verão para completar a mala de praia com textura, proteção e elegância.'
+    }
+  };
+
+  const PRODUCT_FALLBACKS = {
+    'chapeu-mare': {
+      name: 'Chapéu Maré',
+      slug: 'chapeu-mare',
+      description: 'Chapéu de praia com aba ampla para compor looks de verão com proteção e elegância.',
+      price_cents: 26000,
+      category: { name: 'Acessórios', slug: 'acessorios' },
+      variants: []
+    }
+  };
+
+  function moneyFromCents(cents) {
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL',
+      maximumFractionDigits: 0
+    }).format(Number(cents || 0) / 100);
+  }
+
+  function cartHeaders() {
+    return cartStore.token ? { 'X-Cart-Token': cartStore.token } : {};
+  }
+
+  function openCart() {
+    document.querySelector('#carrinho')?.classList.add('is-open');
+    document.querySelector('#cart-backdrop')?.classList.add('is-open');
+  }
+
+  function closeCart() {
+    document.querySelector('#carrinho')?.classList.remove('is-open');
+    document.querySelector('#cart-backdrop')?.classList.remove('is-open');
+  }
+
+  function cartImageStyle(item) {
+    const imageUrl = PRODUCT_IMAGE_BY_SLUG[item.product.slug] || item.product.image || '';
+    return imageUrl ? `style="background-image:url('${imageUrl}')"` : '';
+  }
+
+  function saveCart(cart) {
+    cartStore.setToken(cart.token);
+    updateCartUi(cart);
+  }
+
+  function updateCartUi(cart) {
+    const count = document.querySelector('#cart-count');
+    const items = document.querySelector('#cart-items');
+    const subtotal = document.querySelector('#cart-subtotal');
+    const total = document.querySelector('#cart-total');
+    const message = document.querySelector('#cart-message');
+
+    if (count) count.textContent = cart?.total_items || 0;
+    if (subtotal) subtotal.textContent = moneyFromCents(cart?.subtotal_cents || 0);
+    if (total) total.textContent = moneyFromCents(cart?.subtotal_cents || 0);
+    if (!items) return;
+
+    if (!cart || !cart.items || cart.items.length === 0) {
+      items.innerHTML = '<div class="cart-empty">Sua sacola ainda está vazia.</div>';
+      if (message) message.textContent = 'Adicione uma peça da vitrine para montar sua sacola.';
+      return;
+    }
+
+    if (message) message.textContent = `${cart.total_items} item(ns) na sua sacola.`;
+    items.innerHTML = cart.items.map((item) => `
+      <div class="cart-item">
+        <div class="cart-thumb" ${cartImageStyle(item)}></div>
+        <div>
+          <h4>${item.product.name}</h4>
+          <span>Tamanho ${item.variant.size || '-'} · ${item.variant.color || 'cor selecionada'}</span>
+          <span>Quantidade ${item.quantity}</span>
+          <span>${moneyFromCents(item.subtotal_cents)}</span>
+          <button type="button" class="cart-remove" data-remove-cart-item="${item.id}">Remover</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function productImage(slug, detail = false) {
+    return detail ? PRODUCT_DETAIL_IMAGE_BY_SLUG[slug] : PRODUCT_IMAGE_BY_SLUG[slug];
+  }
+
+  function applyCategory(category, shouldScroll = true) {
+    const content = CATEGORY_CONTENT[category] || CATEGORY_CONTENT.biquinis;
+    const showcase = document.querySelector('#biquinis');
+    const detail = document.querySelector('#produto-detalhe');
+    const eyebrow = showcase?.querySelector('.showcase-head .eyebrow');
+    const title = showcase?.querySelector('.showcase-head h3');
+    const text = showcase?.querySelector('.showcase-head p');
+
+    if (detail) detail.hidden = true;
+    if (eyebrow) eyebrow.textContent = content.eyebrow;
+    if (title) title.innerHTML = content.title;
+    if (text) text.textContent = content.text;
+
+    document.querySelectorAll('[data-product-card]').forEach((card) => {
+      card.classList.toggle('is-hidden', card.dataset.category !== category);
+    });
+
+    if (shouldScroll && showcase) {
+      showcase.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function productFallbackFromCard(slug) {
+    const card = document.querySelector(`[data-product-card][data-product-slug="${slug}"]`);
+    if (!card) return PRODUCT_FALLBACKS[slug];
+
+    return {
+      name: card.querySelector('.prod-name')?.textContent?.trim() || 'Produto Acquamare',
+      slug,
+      description: PRODUCT_FALLBACKS[slug]?.description || 'Produto selecionado da coleção Acquamare.',
+      price_cents: Number(card.querySelector('.prod-price')?.textContent?.replace(/\D/g, '') || 0) * 100,
+      category: { name: CATEGORY_CONTENT[card.dataset.category]?.eyebrow || 'Produto', slug: card.dataset.category },
+      variants: []
+    };
+  }
+
+  async function productForDetail(slug) {
+    try {
+      const payload = await apiRequest(`/products/${slug}`);
+      return payload.data;
+    } catch {
+      return productFallbackFromCard(slug);
+    }
+  }
+
+  async function showProductDetail(slug, shouldUpdateHash = true) {
+    const product = await productForDetail(slug);
+    if (!product) return;
+
+    const detail = document.querySelector('#produto-detalhe');
+    const image = document.querySelector('#product-detail-img');
+    const category = document.querySelector('#product-detail-category');
+    const name = document.querySelector('#product-detail-name');
+    const price = document.querySelector('#product-detail-price');
+    const description = document.querySelector('#product-detail-description');
+    const addButton = document.querySelector('#product-detail-add');
+
+    if (!detail) return;
+
+    if (image) image.style.backgroundImage = `url('${productImage(slug, true) || productImage(slug) || ''}')`;
+    if (category) category.textContent = product.category?.name || 'Produto';
+    if (name) name.textContent = product.name;
+    if (price) price.textContent = moneyFromCents(product.price_cents);
+    if (description) description.textContent = product.description || '';
+    if (addButton) addButton.dataset.productSlug = slug;
+
+    detail.hidden = false;
+    if (shouldUpdateHash) history.pushState(null, '', `#produto/${slug}`);
+    detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setLoginMessage(text, type = '') {
+    const message = document.querySelector('#login-message');
+    if (!message) return;
+
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  function setRegisterMessage(text, type = '') {
+    const message = document.querySelector('#register-message');
+    if (!message) return;
+
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  function updateAccountUi(customer) {
+    const accountLink = document.querySelector('#account-link');
+    if (!accountLink) return;
+
+    accountLink.textContent = customer ? String(customer.name || 'Cliente').split(' ')[0] : 'Cliente';
+    accountLink.classList.toggle('is-logged', Boolean(customer));
+  }
+
+  async function apiRequest(path, options = {}) {
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    };
+
+    if (authStore.token) {
+      headers.Authorization = `Bearer ${authStore.token}`;
+    }
+
+    const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
+    const payload = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(payload.error || 'Nao foi possivel concluir a operacao');
+    }
+
+    return payload;
+  }
+
+  async function refreshCustomerSession() {
+    if (!authStore.token) {
+      updateAccountUi(null);
+      return;
+    }
+
+    try {
+      const payload = await apiRequest('/me');
+      authStore.setSession(authStore.token, payload.data);
+      updateAccountUi(payload.data);
+    } catch {
+      authStore.clear();
+      updateAccountUi(null);
+    }
+  }
+
+  async function loadCart() {
+    try {
+      const payload = await apiRequest('/cart', {
+        headers: cartHeaders()
+      });
+      saveCart(payload.data);
+    } catch {
+      cartStore.clear();
+      updateCartUi(null);
+    }
+  }
+
+  async function ensureCart() {
+    if (cartStore.token) return cartStore.token;
+
+    const payload = await apiRequest('/cart', {
+      method: 'POST'
+    });
+    saveCart(payload.data);
+    return payload.data.token;
+  }
+
+  async function addProductToCart(slug, trigger) {
+    const originalText = trigger.textContent.trim();
+    trigger.textContent = 'Adicionando...';
+    trigger.setAttribute('aria-busy', 'true');
+
+    try {
+      await ensureCart();
+      const productPayload = await apiRequest(`/products/${slug}`);
+      const variant = productPayload.data.variants.find((item) => item.active && item.stock > 0);
+
+      if (!variant) {
+        throw new Error('Produto sem estoque no momento');
+      }
+
+      const cartPayload = await apiRequest('/cart/items', {
+        method: 'POST',
+        headers: cartHeaders(),
+        body: JSON.stringify({ variant_id: variant.id, quantity: 1 })
+      });
+
+      saveCart(cartPayload.data);
+      trigger.textContent = 'Adicionado';
+      openCart();
+    } catch (error) {
+      const message = document.querySelector('#cart-message');
+      if (message) message.textContent = error.message;
+      trigger.textContent = 'Tentar novamente';
+    } finally {
+      trigger.removeAttribute('aria-busy');
+      window.setTimeout(() => {
+        if (trigger.textContent !== originalText) trigger.textContent = originalText;
+      }, 1800);
+    }
+  }
+
+  async function removeCartItem(itemId) {
+    if (!cartStore.token) return;
+
+    try {
+      const cartPayload = await apiRequest(`/cart/items/${itemId}`, {
+        method: 'DELETE',
+        headers: cartHeaders()
+      });
+      saveCart(cartPayload.data);
+    } catch (error) {
+      const message = document.querySelector('#cart-message');
+      if (message) message.textContent = error.message;
+    }
+  }
+
+  document.querySelector('#cart-open')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    openCart();
+  });
+
+  document.querySelectorAll('[data-cart-close]').forEach((trigger) => {
+    trigger.addEventListener('click', closeCart);
+  });
+
+  document.addEventListener('click', (event) => {
+    const removeButton = event.target.closest('[data-remove-cart-item]');
+    if (!removeButton) return;
+
+    removeCartItem(removeButton.dataset.removeCartItem);
+  });
+
+  document.querySelectorAll('[data-add-to-cart]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      addProductToCart(trigger.dataset.productSlug, trigger);
+    });
+  });
+
+  document.querySelectorAll('[data-category-link]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const category = link.dataset.categoryLink;
+      if (!CATEGORY_CONTENT[category]) return;
+
+      event.preventDefault();
+      history.pushState(null, '', `#${category}`);
+      applyCategory(category);
+    });
+  });
+
+  document.querySelectorAll('[data-product-card]').forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('[data-add-to-cart]')) return;
+      event.preventDefault();
+      showProductDetail(card.dataset.productSlug);
+    });
+  });
+
+  document.querySelectorAll('[data-product-link]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      showProductDetail(link.dataset.productLink);
+    });
+  });
+
+  document.querySelector('a[href="#cadastro"]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    history.pushState(null, '', '#cadastro');
+    document.querySelector('#register-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => document.querySelector('#register-name')?.focus({ preventScroll: true }), 450);
+  });
+
+  document.querySelector('#product-detail-add')?.addEventListener('click', (event) => {
+    const slug = event.currentTarget.dataset.productSlug;
+    if (!slug) return;
+    addProductToCart(slug, event.currentTarget);
+  });
+
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.replace('#', '');
+    if (hash.startsWith('produto/')) {
+      showProductDetail(hash.replace('produto/', ''), false);
+      return;
+    }
+
+    if (CATEGORY_CONTENT[hash]) applyCategory(hash);
+  });
+
+  const loginForm = document.querySelector('#login-form');
+  if (loginForm) {
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const submitButton = document.querySelector('#login-submit');
+      const email = document.querySelector('#customer-email').value.trim();
+      const password = document.querySelector('#customer-password').value;
+
+      setLoginMessage('Entrando...');
+      if (submitButton) submitButton.disabled = true;
+
+      try {
+        const payload = await apiRequest('/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password })
+        });
+
+        authStore.setSession(payload.token, payload.data);
+        updateAccountUi(payload.data);
+        setLoginMessage(`Bem-vinda, ${payload.data.name}. Login conectado a API.`, 'success');
+        loginForm.reset();
+      } catch (error) {
+        setLoginMessage(error.message, 'error');
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
+  }
+
+  const registerForm = document.querySelector('#register-form');
+  if (registerForm) {
+    registerForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const submitButton = document.querySelector('#register-submit');
+      const name = document.querySelector('#register-name').value.trim();
+      const email = document.querySelector('#register-email').value.trim();
+      const phone = document.querySelector('#register-phone').value.trim();
+      const password = document.querySelector('#register-password').value;
+
+      setRegisterMessage('Criando cadastro...');
+      if (submitButton) submitButton.disabled = true;
+
+      try {
+        const payload = await apiRequest('/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            customer: {
+              name,
+              email,
+              phone,
+              password,
+              password_confirmation: password
+            }
+          })
+        });
+
+        authStore.setSession(payload.token, payload.data);
+        updateAccountUi(payload.data);
+        await loadCart();
+        setRegisterMessage(`Cadastro criado. Bem-vinda, ${payload.data.name}.`, 'success');
+        registerForm.reset();
+      } catch (error) {
+        setRegisterMessage(error.message, 'error');
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
+  }
+
+  refreshCustomerSession();
+  loadCart();
+  const initialHash = window.location.hash.replace('#', '');
+  if (initialHash.startsWith('produto/')) {
+    showProductDetail(initialHash.replace('produto/', ''), false);
+  } else {
+    applyCategory(CATEGORY_CONTENT[initialHash] ? initialHash : 'biquinis', false);
+  }
+  if (initialHash === 'login') {
+    document.querySelector('#login')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => document.querySelector('#customer-email')?.focus({ preventScroll: true }), 450);
+  }
+
   // Scroll reveal
   const revealElements = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
