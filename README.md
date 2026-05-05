@@ -22,11 +22,13 @@ Serviços:
 
 - Site visual: `http://localhost:3010/`
 - API: `http://localhost:3010/api/v1`
-- Cliente: `http://localhost:3100/`
+- Cadastro: `http://localhost:3100/`
+- Minha conta: `http://localhost:3200/`
+- Admin: `http://localhost:3300/`
 - Postgres: `localhost:5433`
 - Redis: `localhost:6380`
 
-O fluxo local padrao serve o site estatico pelo Rails na porta `3010` e a pagina de cliente em um container separado na porta `3100`. O container `frontend` tambem sobe no Docker para manter o app Vite disponivel na rede interna, mas nao publica uma segunda porta no host.
+O fluxo local padrao serve o site estatico pelo Rails na porta `3010`, cadastro em `3100`, Minha conta em `3200` e Admin em `3300`. O container `frontend` tambem sobe no Docker para manter o app Vite disponivel na rede interna, mas nao publica uma segunda porta no host.
 
 ## Deploy
 

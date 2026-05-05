@@ -906,6 +906,43 @@
     display: flex;
     gap: 6px;
   }
+  .size-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .size-option {
+    min-width: 36px;
+    height: 34px;
+    border: 1px solid rgba(14,42,58,0.18);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.62);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s var(--ease);
+  }
+  .size-option.is-active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .size-option.is-disabled {
+    opacity: 0.38;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+  .size-label {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
   .swatch {
     width: 10px; height: 10px;
     border-radius: 50%;
@@ -949,6 +986,16 @@
     color: var(--ink-soft);
     line-height: 1.8;
     margin-bottom: 28px;
+  }
+  .product-detail-size {
+    margin-bottom: 28px;
+  }
+  .product-detail-size .size-grid {
+    margin-top: 10px;
+  }
+  .product-detail-size .size-option {
+    min-width: 44px;
+    height: 40px;
   }
   .product-detail-actions {
     display: flex;
@@ -1283,11 +1330,33 @@
     padding-top: 24px;
     border-top: 1px solid rgba(14,42,58,0.12);
   }
+  .cart-login-box {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid rgba(14,42,58,0.12);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.36);
+  }
+  .cart-login-box h4,
   .checkout-form h4 {
     font-size: 14px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink);
+  }
+  .cart-login-status {
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .cart-login-status strong {
+    color: var(--ink);
+  }
+  .cart-login-form {
+    display: grid;
+    gap: 12px;
   }
   .payment-options {
     display: grid;
@@ -1820,7 +1889,7 @@
     <div class="nav-right">
       <a href="#historia">Nossa história</a>
       <a href="http://localhost:3100/#cadastro">Cadastro</a>
-      <a href="http://localhost:3100/" id="account-link">Cliente</a>
+      <a href="http://localhost:3200/" id="account-link">Minha conta</a>
       <div class="nav-actions">
         <button class="icon-btn" aria-label="Buscar">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
@@ -2183,6 +2252,10 @@
       <h2 id="product-detail-name">Produto Acquamare</h2>
       <div class="product-detail-price" id="product-detail-price">R$ 0</div>
       <p class="product-detail-description" id="product-detail-description"></p>
+      <div class="product-detail-size">
+        <div class="size-label">Tamanho</div>
+        <div class="size-grid" id="product-detail-sizes"></div>
+      </div>
       <div class="product-detail-actions">
         <button type="button" class="detail-add" id="product-detail-add">Adicionar à sacola</button>
         <a href="#biquinis" class="detail-back" id="product-detail-back" data-category-link="biquinis">Voltar para vitrine</a>
@@ -2278,6 +2351,23 @@
         <div class="cart-line"><span>Frete</span><span>Calcular no checkout</span></div>
         <div class="cart-line"><span>Total</span><strong id="cart-total">R$ 0</strong></div>
       </div>
+      <section class="cart-login-box" id="cart-login-box">
+        <h4>Login do cliente</h4>
+        <div class="cart-login-status" id="cart-login-status">Entre para usar seus dados salvos no checkout.</div>
+        <form class="cart-login-form" id="cart-login-form">
+          <div class="field">
+            <label for="cart-login-email">E-mail</label>
+            <input id="cart-login-email" type="email" placeholder="cliente@email.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cart-login-password">Senha</label>
+            <input id="cart-login-password" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="cart-login-submit">Entrar</button>
+          <a href="http://localhost:3100/" class="btn btn-ghost">Criar cadastro</a>
+          <div class="form-message" id="cart-login-message" aria-live="polite"></div>
+        </form>
+      </section>
       <form class="checkout-form" id="checkout-form">
         <h4>Entrega</h4>
         <div class="field">
@@ -2426,7 +2516,7 @@
   <div class="footer-bar">
     <div class="footer-legal">
       <span>© 2026 Acquamare · Moda Praia · Todos os direitos reservados</span>
-      <button type="button" class="admin-login-btn" data-admin-open>Login admin</button>
+      <a href="http://localhost:3300/" class="admin-login-btn">Login admin</a>
     </div>
     <div class="payments">
       <span>Pix</span>
@@ -2562,6 +2652,8 @@
   };
 
   let currentCart = null;
+  let currentCustomer = null;
+  const productCache = new Map();
 
   function moneyFromCents(cents) {
     return new Intl.NumberFormat('pt-BR', {
@@ -2630,6 +2722,88 @@
     `).join('');
   }
 
+  function availableVariants(product) {
+    return (product?.variants || []).filter((variant) => variant.active && variant.stock > 0);
+  }
+
+  function selectedVariantId(scope) {
+    return scope?.querySelector('.size-option.is-active')?.dataset.variantId || '';
+  }
+
+  function renderSizeGrid(product, target, selectedId = '') {
+    if (!target) return;
+
+    const variants = product?.variants || [];
+    if (!variants.length) {
+      target.innerHTML = '';
+      return;
+    }
+
+    const firstAvailable = availableVariants(product)[0];
+    const activeId = selectedId || String(firstAvailable?.id || '');
+    target.innerHTML = variants.map((variant) => {
+      const isAvailable = variant.active && variant.stock > 0;
+      const isActive = String(variant.id) === activeId;
+      const label = variant.size || 'U';
+      return `
+        <button
+          type="button"
+          class="size-option${isActive ? ' is-active' : ''}${isAvailable ? '' : ' is-disabled'}"
+          data-size-option
+          data-variant-id="${variant.id}"
+          data-size="${label}"
+          ${isAvailable ? '' : 'disabled'}
+          aria-label="Tamanho ${label}${isAvailable ? '' : ' indisponível'}"
+        >${label}</button>
+      `;
+    }).join('');
+  }
+
+  function attachSizeGridHandlers(root = document) {
+    root.querySelectorAll('[data-size-option]').forEach((button) => {
+      if (button.dataset.boundSizeOption === 'true') return;
+      button.dataset.boundSizeOption = 'true';
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (button.disabled) return;
+
+        const grid = button.closest('.size-grid');
+        grid?.querySelectorAll('[data-size-option]').forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+      });
+    });
+  }
+
+  async function loadProductSizeGrids() {
+    const cards = [...document.querySelectorAll('[data-product-card]')];
+    await Promise.all(cards.map(async (card) => {
+      const slug = card.dataset.productSlug;
+      if (!slug) return;
+
+      try {
+        const product = await productForDetail(slug);
+        productCache.set(slug, product);
+        let label = card.querySelector('.size-label');
+        let grid = card.querySelector('.size-grid');
+
+        if (!grid) {
+          label = document.createElement('div');
+          label.className = 'size-label';
+          label.textContent = 'Tamanho';
+          grid = document.createElement('div');
+          grid.className = 'size-grid';
+          card.append(label, grid);
+        }
+
+        renderSizeGrid(product, grid);
+        attachSizeGridHandlers(card);
+      } catch {
+        // Mantém o card navegável mesmo se a grade de tamanhos não carregar.
+      }
+    }));
+  }
+
   function productImage(slug, detail = false) {
     return detail ? PRODUCT_DETAIL_IMAGE_BY_SLUG[slug] : PRODUCT_IMAGE_BY_SLUG[slug];
   }
@@ -2671,11 +2845,16 @@
   }
 
   async function productForDetail(slug) {
+    if (productCache.has(slug)) return productCache.get(slug);
+
     try {
       const payload = await apiRequest(`/products/${slug}`);
+      productCache.set(slug, payload.data);
       return payload.data;
     } catch {
-      return productFallbackFromCard(slug);
+      const fallback = productFallbackFromCard(slug);
+      if (fallback) productCache.set(slug, fallback);
+      return fallback;
     }
   }
 
@@ -2690,6 +2869,7 @@
     const price = document.querySelector('#product-detail-price');
     const description = document.querySelector('#product-detail-description');
     const addButton = document.querySelector('#product-detail-add');
+    const sizes = document.querySelector('#product-detail-sizes');
 
     if (!detail) return;
 
@@ -2698,7 +2878,14 @@
     if (name) name.textContent = product.name;
     if (price) price.textContent = moneyFromCents(product.price_cents);
     if (description) description.textContent = product.description || '';
-    if (addButton) addButton.dataset.productSlug = slug;
+    if (sizes) {
+      renderSizeGrid(product, sizes);
+      attachSizeGridHandlers(detail);
+    }
+    if (addButton) {
+      addButton.dataset.productSlug = slug;
+      addButton.dataset.variantScope = 'detail';
+    }
 
     detail.hidden = false;
     if (shouldUpdateHash) history.pushState(null, '', `#produto/${slug}`);
@@ -2725,6 +2912,15 @@
 
   function setCheckoutMessage(text, type = '') {
     const message = document.querySelector('#checkout-message');
+    if (!message) return;
+
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  function setCartLoginMessage(text, type = '') {
+    const message = document.querySelector('#cart-login-message');
     if (!message) return;
 
     message.textContent = text;
@@ -2805,13 +3001,24 @@
   }
 
   function updateAccountUi(customer) {
+    currentCustomer = customer || null;
     const accountLink = document.querySelector('#account-link');
+    const cartLoginForm = document.querySelector('#cart-login-form');
+    const cartLoginStatus = document.querySelector('#cart-login-status');
+
+    if (cartLoginForm) cartLoginForm.hidden = Boolean(customer);
+    if (cartLoginStatus) {
+      cartLoginStatus.innerHTML = customer
+        ? `Conectada como <strong>${customer.name}</strong>. Os campos abaixo podem ser editados antes de finalizar.`
+        : 'Entre para usar seus dados salvos no checkout.';
+    }
+
     if (!accountLink) {
       prefillCheckoutAddress(customer);
       return;
     }
 
-    accountLink.textContent = customer ? String(customer.name || 'Cliente').split(' ')[0] : 'Cliente';
+    accountLink.textContent = customer ? String(customer.name || 'Cliente').split(' ')[0] : 'Minha conta';
     accountLink.classList.toggle('is-logged', Boolean(customer));
     prefillCheckoutAddress(customer);
   }
@@ -2846,9 +3053,11 @@
       const payload = await apiRequest('/me');
       authStore.setSession(authStore.token, payload.data);
       updateAccountUi(payload.data);
+      return payload.data;
     } catch {
       authStore.clear();
       updateAccountUi(null);
+      return null;
     }
   }
 
@@ -2881,8 +3090,13 @@
 
     try {
       await ensureCart();
-      const productPayload = await apiRequest(`/products/${slug}`);
-      const variant = productPayload.data.variants.find((item) => item.active && item.stock > 0);
+      const product = await productForDetail(slug);
+      const scope = trigger.dataset.variantScope === 'detail'
+        ? document.querySelector('#produto-detalhe')
+        : trigger.closest('[data-product-card]');
+      const variantId = selectedVariantId(scope);
+      const variant = product.variants.find((item) => String(item.id) === String(variantId))
+        || availableVariants(product)[0];
 
       if (!variant) {
         throw new Error('Produto sem estoque no momento');
@@ -2895,7 +3109,7 @@
       });
 
       saveCart(cartPayload.data);
-      trigger.textContent = 'Adicionado';
+      trigger.textContent = `Adicionado ${variant.size || ''}`.trim();
       openCart();
     } catch (error) {
       const message = document.querySelector('#cart-message');
@@ -2927,7 +3141,7 @@
   async function submitCheckout(form) {
     if (!authStore.token) {
       setCheckoutMessage('Entre ou crie sua conta para finalizar a compra.', 'error');
-      document.querySelector('#customer-email')?.focus();
+      document.querySelector('#cart-login-email')?.focus();
       return;
     }
 
@@ -2941,10 +3155,12 @@
     if (submitButton) submitButton.disabled = true;
 
     try {
-      const addressPayload = await apiRequest('/addresses', {
-        method: 'POST',
+      const addressId = currentCustomer?.default_address?.id;
+      const addressPayload = await apiRequest(addressId ? `/addresses/${addressId}` : '/addresses', {
+        method: addressId ? 'PATCH' : 'POST',
         body: JSON.stringify({ address: checkoutAddressPayload() })
       });
+      await refreshCustomerSession();
 
       const orderPayload = await apiRequest('/cart/checkout', {
         method: 'POST',
@@ -2963,6 +3179,31 @@
       setCheckoutMessage(`Pedido ${orderPayload.data.number} criado. A equipe Acquamare dará sequência ao pagamento.`, 'success');
     } catch (error) {
       setCheckoutMessage(error.message, 'error');
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  }
+
+  async function submitCartLogin(form) {
+    const submitButton = document.querySelector('#cart-login-submit');
+    const email = document.querySelector('#cart-login-email').value.trim();
+    const password = document.querySelector('#cart-login-password').value;
+
+    setCartLoginMessage('Entrando...');
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const payload = await apiRequest('/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password })
+      });
+
+      authStore.setSession(payload.token, payload.data);
+      updateAccountUi(payload.data);
+      setCartLoginMessage('Login conectado. Confira a entrega antes de finalizar.', 'success');
+      form.reset();
+    } catch (error) {
+      setCartLoginMessage(error.message, 'error');
     } finally {
       if (submitButton) submitButton.disabled = false;
     }
@@ -3014,6 +3255,11 @@
     submitCheckout(event.currentTarget);
   });
 
+  document.querySelector('#cart-login-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submitCartLogin(event.currentTarget);
+  });
+
   document.querySelectorAll('[data-cart-close]').forEach((trigger) => {
     trigger.addEventListener('click', closeCart);
   });
@@ -3046,6 +3292,7 @@
   document.querySelectorAll('[data-product-card]').forEach((card) => {
     card.addEventListener('click', (event) => {
       if (event.target.closest('[data-add-to-cart]')) return;
+      if (event.target.closest('[data-size-option]')) return;
       event.preventDefault();
       showProductDetail(card.dataset.productSlug);
     });
@@ -3155,6 +3402,7 @@
 
   refreshCustomerSession();
   loadCart();
+  loadProductSizeGrids();
   const initialHash = window.location.hash.replace('#', '');
   if (initialHash.startsWith('produto/')) {
     showProductDetail(initialHash.replace('produto/', ''), false);

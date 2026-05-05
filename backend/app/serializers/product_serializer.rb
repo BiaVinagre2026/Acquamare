@@ -13,6 +13,7 @@ class ProductSerializer
       sort_order: product.sort_order,
       images: product.images || [],
       swatches: product.swatches || [],
+      active: product.active,
       category: product.category && CategorySerializer.render(product.category),
       variants: product.product_variants.active.map { |variant| variant_payload(variant) }
     }

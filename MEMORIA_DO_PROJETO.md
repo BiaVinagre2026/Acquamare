@@ -7,7 +7,12 @@
 - Usar o site estatico `acquamare-site.html` como fonte principal de requisitos.
 - Servir o site visual em `http://localhost:3010/`.
 - Manter API em `http://localhost:3010/api/v1`.
-- Servir a pagina de cliente separada em `http://localhost:3100/`.
+- Servir cadastro separado em `http://localhost:3100/`.
+- Servir Minha conta separado em `http://localhost:3200/`.
+- Manter cadastro e Minha conta como ambientes separados:
+  - `3100` para novo cadastro
+  - `3200` para login, dados da conta, pedidos e catalogo conectado
+- Servir Admin separado em `http://localhost:3300/`.
 
 ## Requisitos Confirmados
 
@@ -171,13 +176,48 @@
   - pedido retornou numero, status de pagamento `waiting` e total correto
 - Login admin iniciado:
   - rodape recebeu botao discreto `Login admin`
-  - botao abre modal de acesso administrativo
+  - botao agora aponta para o painel admin em `http://localhost:3300/`
   - backend recebeu tabela `admin_users`
   - backend recebeu endpoint `POST /api/v1/admin/login`
   - seed cria admin local padrao `admin@acquamare.local`
   - senha local padrao: `admin12345`
+- Admin operacional iniciado:
+  - pagina `acquamare-admin.html` criada
+  - container `admin` criado no Docker Compose
+  - porta `3300` publicada para o painel admin
+  - CORS liberado para `http://localhost:3300`
+  - endpoint `GET /api/v1/admin/me`
+  - endpoint `GET /api/v1/admin/dashboard`
+  - endpoint `GET /api/v1/admin/products`
+  - endpoint `PATCH /api/v1/admin/products/:id`
+  - endpoint `GET /api/v1/admin/orders`
+  - endpoint `GET /api/v1/admin/orders/:id`
+  - endpoint `PATCH /api/v1/admin/orders/:id`
+  - painel lista produtos, permite alterar preco/status/estoque e lista pedidos
+  - painel permite atualizar status do pedido e status do pagamento
 - Validacao feita por HTTP:
   - `POST /api/v1/admin/login` retornou admin ativo e token
+  - `GET /api/v1/admin/dashboard` retornou resumo
+  - `GET /api/v1/admin/products` retornou 9 produtos
+  - `PATCH /api/v1/admin/products/:id` atualizou produto
+  - `GET /api/v1/admin/orders` retornou pedidos
+  - `PATCH /api/v1/admin/orders/:id` atualizou pedido
+- Minha conta separada:
+  - pagina `acquamare-conta.html` criada
+  - container `conta` criado no Docker Compose
+  - porta `3200` publicada para o ambiente Minha conta
+  - CORS do backend liberado para `http://localhost:3200`
+  - cadastro em `3100` ficou separado do login de cliente
+  - depois do cadastro, cliente e redirecionada para `3200` com e-mail preenchido para login
+  - Minha conta carrega `/api/v1/me`, `/api/v1/products` e `/api/v1/orders`
+- Validacao feita por HTTP:
+  - `http://localhost:3010/` respondeu `200`
+  - `http://localhost:3100/` respondeu `200`
+  - `http://localhost:3200/` respondeu `200`
+  - CORS liberou origin `http://localhost:3200`
+  - cliente novo acessou `/me`
+  - catalogo retornou 9 produtos
+  - pedidos retornou lista vazia para cliente novo
 
 ## Proxima Fase Recomendada
 
@@ -185,6 +225,7 @@
 - Criar area visual `Meus pedidos` para cliente consultar pedidos feitos.
 - Evoluir pagamento de `pix`, `cartao` e `whatsapp` de escolha inicial para integracao real ou fluxo operacional.
 - Criar painel admin real para catalogo, pedidos e homepage.
+- Evoluir Minha conta para editar endereco, adicionar favoritos e repetir compra.
 
 ## Insights Publicos da Marca
 

@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha conta | Acquamare</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+  :root {
+    --ink: #0e2a3a;
+    --ink-soft: rgba(14,42,58,0.72);
+    --cream: #f4ebd9;
+    --cream-2: #efe1bd;
+    --white: #fffaf0;
+    --coral: #c95f3d;
+    --line: rgba(14,42,58,0.14);
+    --sans: Inter, system-ui, sans-serif;
+    --display: "Instrument Serif", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; }
+  button { border: 0; background: none; cursor: pointer; }
+  .topbar {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px clamp(20px, 4vw, 54px);
+    background: #050505;
+    color: var(--cream);
+  }
+  .brand {
+    font-size: 14px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+  .topbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: calc(100vh - 72px);
+  }
+  .sidebar {
+    padding: 34px 28px;
+    border-right: 1px solid var(--line);
+    background: var(--cream-2);
+  }
+  .sidebar h1 {
+    margin-bottom: 16px;
+    font-family: var(--display);
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 0.95;
+  }
+  .sidebar p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .tabs {
+    display: grid;
+    gap: 8px;
+    margin-top: 30px;
+  }
+  .tab-btn {
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid rgba(14,42,58,0.12);
+    border-radius: 6px;
+    color: var(--ink);
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .tab-btn.is-active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .content {
+    padding: clamp(24px, 4vw, 54px);
+  }
+  .login-panel,
+  .card,
+  .product-card,
+  .order-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255,250,240,0.72);
+  }
+  .login-panel {
+    max-width: 560px;
+    padding: 34px;
+  }
+  .eyebrow {
+    margin-bottom: 14px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin-bottom: 16px;
+    font-family: var(--display);
+    font-size: clamp(42px, 5vw, 70px);
+    font-weight: 300;
+    line-height: 0.95;
+  }
+  .lead {
+    margin-bottom: 28px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .form-grid {
+    display: grid;
+    gap: 14px;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .field input {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid rgba(14,42,58,0.18);
+    border-radius: 7px;
+    padding: 0 16px;
+    background: rgba(255,255,255,0.62);
+    color: var(--ink);
+  }
+  .btn {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0 24px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .btn-light {
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .message {
+    min-height: 22px;
+    margin-top: 8px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .message.is-error { color: var(--coral); }
+  .message.is-success { color: var(--ink); }
+  .dashboard {
+    display: none;
+  }
+  .dashboard.is-open {
+    display: block;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .section-head h2 {
+    margin-bottom: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    padding: 20px;
+  }
+  .card strong,
+  .order-card strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .card span,
+  .order-card span {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .product-card {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .product-thumb {
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(135deg, #d8c4a4, #9ec5c0);
+  }
+  .product-body {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+  }
+  .product-body h3 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .product-body p {
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .price {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .orders-list {
+    display: grid;
+    gap: 12px;
+  }
+  .profile-panel,
+  .address-panel {
+    max-width: 760px;
+    padding: 26px;
+  }
+  .form-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .field-full {
+    grid-column: 1 / -1;
+  }
+  .order-card {
+    padding: 18px;
+  }
+  [hidden] { display: none !important; }
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+    .grid, .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .content, .sidebar { padding: 22px 16px; }
+    .grid, .catalog-grid, .form-columns { grid-template-columns: 1fr; }
+    .field-full { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="http://localhost:3010/" class="brand">Acquamare</a>
+  <nav>
+    <a href="http://localhost:3010/">Loja</a>
+    <a href="http://localhost:3100/">Cadastro</a>
+    <a href="http://localhost:3010/#carrinho">Carrinho</a>
+  </nav>
+</header>
+
+<main class="app">
+  <aside class="sidebar">
+    <div class="eyebrow">Cliente</div>
+    <h1>Minha conta.</h1>
+    <p>Entre para acompanhar seus dados, pedidos e navegar pelo catálogo conectado à loja.</p>
+    <div class="tabs" id="account-tabs" hidden>
+      <button type="button" class="tab-btn is-active" data-tab="overview">Resumo</button>
+      <button type="button" class="tab-btn" data-tab="profile">Dados</button>
+      <button type="button" class="tab-btn" data-tab="address">Endereço</button>
+      <button type="button" class="tab-btn" data-tab="catalog">Catálogo</button>
+      <button type="button" class="tab-btn" data-tab="orders">Pedidos</button>
+      <button type="button" class="tab-btn" id="logout-button">Sair</button>
+    </div>
+  </aside>
+
+  <section class="content">
+    <section class="login-panel" id="login-panel">
+      <div class="eyebrow">Acesso</div>
+      <h2>Entre na sua conta.</h2>
+      <p class="lead">Use o e-mail e senha cadastrados para ver seu ambiente Acquamare.</p>
+      <form class="form-grid" id="login-form">
+        <div class="field">
+          <label for="customer-email">E-mail</label>
+          <input id="customer-email" type="email" placeholder="cliente@email.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="customer-password">Senha</label>
+          <input id="customer-password" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn" id="login-submit">Entrar</button>
+        <a href="http://localhost:3100/" class="btn btn-light">Criar cadastro</a>
+        <div class="message" id="login-message" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+      <section data-view="overview">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Resumo</div>
+            <h2 id="welcome-title">Bem-vinda.</h2>
+          </div>
+          <a href="http://localhost:3010/" class="btn btn-light">Voltar à loja</a>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <strong>Dados</strong>
+            <span id="customer-card">Carregando...</span>
+            <button type="button" class="btn btn-light" data-tab="profile">Editar dados</button>
+          </div>
+          <div class="card">
+            <strong>Endereco principal</strong>
+            <span id="address-card">Nenhum endereco salvo ainda.</span>
+            <button type="button" class="btn btn-light" data-tab="address">Cadastrar endereco</button>
+          </div>
+          <div class="card">
+            <strong>Pedidos</strong>
+            <span id="orders-card">Carregando pedidos...</span>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="profile" hidden>
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Dados</div>
+            <h2>Seu cadastro.</h2>
+          </div>
+          <button type="button" class="btn btn-light" data-tab="overview">Voltar ao resumo</button>
+        </div>
+        <section class="card profile-panel">
+          <form class="form-grid" id="profile-form">
+            <div class="field">
+              <label for="profile-name">Nome</label>
+              <input id="profile-name" type="text" placeholder="Marina Costa" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="profile-email">E-mail</label>
+              <input id="profile-email" type="email" placeholder="marina@email.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="profile-phone">Telefone</label>
+              <input id="profile-phone" type="tel" placeholder="(27) 99988-7766" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="profile-password">Nova senha</label>
+              <input id="profile-password" type="password" placeholder="Preencha apenas se quiser trocar" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn" id="profile-submit">Salvar dados</button>
+            <div class="message" id="profile-message" aria-live="polite"></div>
+          </form>
+        </section>
+      </section>
+
+      <section data-view="address" hidden>
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Endereço</div>
+            <h2>Seu endereço principal.</h2>
+          </div>
+          <button type="button" class="btn btn-light" data-tab="overview">Voltar ao resumo</button>
+        </div>
+        <section class="card address-panel">
+          <form class="form-grid" id="address-form">
+            <div class="form-columns">
+              <div class="field field-full">
+                <label for="address-label">Apelido</label>
+                <input id="address-label" type="text" placeholder="Casa, trabalho, praia">
+              </div>
+              <div class="field">
+                <label for="address-recipient">Nome de quem recebe</label>
+                <input id="address-recipient" type="text" placeholder="Marina Costa" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="address-phone">Telefone</label>
+                <input id="address-phone" type="tel" placeholder="(27) 99988-7766" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="address-zip">CEP</label>
+                <input id="address-zip" type="text" placeholder="29055-131" autocomplete="postal-code" required>
+              </div>
+              <div class="field">
+                <label for="address-state">Estado</label>
+                <input id="address-state" type="text" placeholder="ES" maxlength="2" autocomplete="address-level1" required>
+              </div>
+              <div class="field field-full">
+                <label for="address-street">Rua</label>
+                <input id="address-street" type="text" placeholder="Rua Aleixo Netto" autocomplete="address-line1" required>
+              </div>
+              <div class="field">
+                <label for="address-number">Número</label>
+                <input id="address-number" type="text" placeholder="500" required>
+              </div>
+              <div class="field">
+                <label for="address-complement">Complemento</label>
+                <input id="address-complement" type="text" placeholder="Apto 402" autocomplete="address-line2">
+              </div>
+              <div class="field">
+                <label for="address-neighborhood">Bairro</label>
+                <input id="address-neighborhood" type="text" placeholder="Praia do Canto" required>
+              </div>
+              <div class="field">
+                <label for="address-city">Cidade</label>
+                <input id="address-city" type="text" placeholder="Vitória" autocomplete="address-level2" required>
+              </div>
+            </div>
+            <button type="submit" class="btn" id="address-submit">Salvar endereço</button>
+            <div class="message" id="address-message" aria-live="polite"></div>
+          </form>
+        </section>
+      </section>
+
+      <section data-view="catalog" hidden>
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Catálogo</div>
+            <h2>Produtos da loja.</h2>
+          </div>
+          <button type="button" class="btn btn-light" id="reload-products">Atualizar</button>
+        </div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </section>
+
+      <section data-view="orders" hidden>
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Pedidos</div>
+            <h2>Histórico de compras.</h2>
+          </div>
+          <button type="button" class="btn btn-light" id="reload-orders">Atualizar</button>
+        </div>
+        <div class="orders-list" id="orders-list"></div>
+      </section>
+    </section>
+  </section>
+</main>
+
+<script>
+  const API_BASE_URL = 'http://localhost:3010/api/v1';
+  const PRODUCT_IMAGE_BY_SLUG = {
+    'biquini-atlantida': 'https://images.unsplash.com/photo-1596755349849-04783f1cf618?w=420&q=85&auto=format&fit=crop',
+    'maio-ilhabela': 'https://images.unsplash.com/photo-1618012715411-7273dd1a998b?w=420&q=85&auto=format&fit=crop',
+    'saida-chemisier-buzios': 'https://images.unsplash.com/photo-1620279205059-ffa83900ff4a?w=420&q=85&auto=format&fit=crop',
+    'biquini-recife': 'https://images.unsplash.com/photo-1623544763096-a2aab6ec9622?w=420&q=85&auto=format&fit=crop',
+    'biquini-noronha': 'https://images.unsplash.com/photo-1625581570286-322255c3cb7f?w=420&q=85&auto=format&fit=crop',
+    'maio-copacabana': 'https://images.unsplash.com/photo-1628537553363-640c5da382ba?w=420&q=85&auto=format&fit=crop',
+    'kaftan-trancoso': 'https://images.unsplash.com/photo-1520065949650-380765513210?w=420&q=85&auto=format&fit=crop',
+    'biquini-jericoacoara': 'https://images.unsplash.com/photo-1551974531-59ee6134d188?w=420&q=85&auto=format&fit=crop',
+    'chapeu-mare': 'https://images.unsplash.com/photo-1601924287811-e34de5d17476?w=420&q=85&auto=format&fit=crop'
+  };
+
+  const authStore = {
+    get token() {
+      return localStorage.getItem('acquamare_customer_token');
+    },
+    setSession(token, customer) {
+      localStorage.setItem('acquamare_customer_token', token);
+      localStorage.setItem('acquamare_customer', JSON.stringify(customer));
+    },
+    clear() {
+      localStorage.removeItem('acquamare_customer_token');
+      localStorage.removeItem('acquamare_customer');
+    }
+  };
+  let currentCustomer = null;
+
+  function moneyFromCents(cents) {
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL',
+      maximumFractionDigits: 0
+    }).format(Number(cents || 0) / 100);
+  }
+
+  function setLoginMessage(text, type = '') {
+    const message = document.querySelector('#login-message');
+    if (!message) return;
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  function setAddressMessage(text, type = '') {
+    const message = document.querySelector('#address-message');
+    if (!message) return;
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  function setProfileMessage(text, type = '') {
+    const message = document.querySelector('#profile-message');
+    if (!message) return;
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  async function apiRequest(path, options = {}) {
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    };
+
+    if (authStore.token) {
+      headers.Authorization = `Bearer ${authStore.token}`;
+    }
+
+    const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
+    const payload = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(payload.error || 'Nao foi possivel concluir a operacao');
+    }
+
+    return payload;
+  }
+
+  function showDashboard(customer) {
+    currentCustomer = customer;
+    document.querySelector('#login-panel').hidden = true;
+    document.querySelector('#dashboard').classList.add('is-open');
+    document.querySelector('#account-tabs').hidden = false;
+
+    const firstName = String(customer.name || 'cliente').split(' ')[0];
+    document.querySelector('#welcome-title').textContent = `Bem-vinda, ${firstName}.`;
+    document.querySelector('#customer-card').innerHTML = `${customer.name}<br>${customer.email}<br>${customer.phone || 'Telefone nao informado'}`;
+
+    const address = customer.default_address;
+    document.querySelector('#address-card').innerHTML = renderAddress(address);
+    fillProfileForm(customer);
+    fillAddressForm(customer);
+  }
+
+  function showLogin() {
+    document.querySelector('#login-panel').hidden = false;
+    document.querySelector('#dashboard').classList.remove('is-open');
+    document.querySelector('#account-tabs').hidden = true;
+    currentCustomer = null;
+  }
+
+  function renderAddress(address) {
+    if (!address) return 'Nenhum endereco salvo ainda.';
+
+    const complement = address.complement ? `<br>${address.complement}` : '';
+    const zipCode = address.zip_code ? `<br>CEP ${address.zip_code}` : '';
+    return `${address.street}, ${address.number}${complement}<br>${address.neighborhood}<br>${address.city} - ${address.state}${zipCode}`;
+  }
+
+  function fillAddressForm(customer) {
+    const address = customer.default_address || {};
+    const values = {
+      '#address-label': address.label || 'Principal',
+      '#address-recipient': address.recipient_name || customer.name || '',
+      '#address-phone': address.phone || customer.phone || '',
+      '#address-zip': address.zip_code || '',
+      '#address-street': address.street || '',
+      '#address-number': address.number || '',
+      '#address-complement': address.complement || '',
+      '#address-neighborhood': address.neighborhood || '',
+      '#address-city': address.city || '',
+      '#address-state': address.state || ''
+    };
+
+    Object.entries(values).forEach(([selector, value]) => {
+      const field = document.querySelector(selector);
+      if (field) field.value = value;
+    });
+  }
+
+  function fillProfileForm(customer) {
+    const values = {
+      '#profile-name': customer.name || '',
+      '#profile-email': customer.email || '',
+      '#profile-phone': customer.phone || '',
+      '#profile-password': ''
+    };
+
+    Object.entries(values).forEach(([selector, value]) => {
+      const field = document.querySelector(selector);
+      if (field) field.value = value;
+    });
+  }
+
+  function applyEntryState() {
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get('email');
+    if (email) {
+      const emailField = document.querySelector('#customer-email');
+      if (emailField) emailField.value = email;
+    }
+    if (params.get('registered') === '1') {
+      setLoginMessage('Cadastro criado. Entre para acessar sua conta.', 'success');
+    }
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('[data-view]').forEach((view) => {
+      view.hidden = view.dataset.view !== tab;
+    });
+    document.querySelectorAll('[data-tab]').forEach((button) => {
+      button.classList.toggle('is-active', button.dataset.tab === tab);
+    });
+  }
+
+  async function refreshCustomer() {
+    const payload = await apiRequest('/me');
+    authStore.setSession(authStore.token, payload.data);
+    showDashboard(payload.data);
+    return payload.data;
+  }
+
+  async function loadCustomer() {
+    if (!authStore.token) {
+      showLogin();
+      return;
+    }
+
+    try {
+      await refreshCustomer();
+      await Promise.all([loadProducts(), loadOrders()]);
+    } catch {
+      authStore.clear();
+      showLogin();
+    }
+  }
+
+  async function loadProducts() {
+    const grid = document.querySelector('#catalog-grid');
+    if (!grid) return;
+    grid.innerHTML = '<div class="card">Carregando catalogo...</div>';
+
+    try {
+      const payload = await apiRequest('/products');
+      const products = payload.data || [];
+      grid.innerHTML = products.map((product) => `
+        <article class="product-card">
+          <div class="product-thumb" style="background-image:url('${PRODUCT_IMAGE_BY_SLUG[product.slug] || ''}'); background-size:cover; background-position:center;"></div>
+          <div class="product-body">
+            <h3>${product.name}</h3>
+            <div class="price">${moneyFromCents(product.price_cents)}</div>
+            <p>${product.category?.name || 'Produto Acquamare'} · ${product.variants?.length || 0} variações</p>
+            <a class="btn btn-light" href="http://localhost:3010/#produto/${product.slug}">Ver na loja</a>
+          </div>
+        </article>
+      `).join('');
+    } catch (error) {
+      grid.innerHTML = `<div class="card">${error.message}</div>`;
+    }
+  }
+
+  async function loadOrders() {
+    const list = document.querySelector('#orders-list');
+    const summary = document.querySelector('#orders-card');
+    if (!list || !summary) return;
+    list.innerHTML = '<div class="order-card">Carregando pedidos...</div>';
+
+    try {
+      const payload = await apiRequest('/orders');
+      const orders = payload.data || [];
+      summary.textContent = orders.length === 1 ? '1 pedido encontrado.' : `${orders.length} pedidos encontrados.`;
+      list.innerHTML = orders.length
+        ? orders.map((order) => `
+          <article class="order-card">
+            <strong>${order.number}</strong>
+            <span>Status: ${order.status} · Pagamento: ${order.payment_method || '-'} / ${order.payment_status}</span>
+            <span>Total: ${moneyFromCents(order.total_cents)}</span>
+          </article>
+        `).join('')
+        : '<div class="order-card">Voce ainda nao tem pedidos finalizados.</div>';
+    } catch (error) {
+      summary.textContent = 'Nao foi possivel carregar pedidos.';
+      list.innerHTML = `<div class="order-card">${error.message}</div>`;
+    }
+  }
+
+  document.querySelector('#login-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = document.querySelector('#login-submit');
+    const email = document.querySelector('#customer-email').value.trim();
+    const password = document.querySelector('#customer-password').value;
+
+    setLoginMessage('Entrando...');
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const payload = await apiRequest('/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password })
+      });
+      authStore.setSession(payload.token, payload.data);
+      setLoginMessage('', 'success');
+      showDashboard(payload.data);
+      await Promise.all([loadProducts(), loadOrders()]);
+    } catch (error) {
+      setLoginMessage(error.message, 'error');
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+
+  document.querySelector('#address-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = document.querySelector('#address-submit');
+    const addressId = currentCustomer?.default_address?.id;
+    const method = addressId ? 'PATCH' : 'POST';
+    const path = addressId ? `/addresses/${addressId}` : '/addresses';
+
+    setAddressMessage('Salvando endereço...');
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      await apiRequest(path, {
+        method,
+        body: JSON.stringify({
+          address: {
+            label: document.querySelector('#address-label').value.trim() || 'Principal',
+            recipient_name: document.querySelector('#address-recipient').value.trim(),
+            phone: document.querySelector('#address-phone').value.trim(),
+            zip_code: document.querySelector('#address-zip').value.trim(),
+            street: document.querySelector('#address-street').value.trim(),
+            number: document.querySelector('#address-number').value.trim(),
+            complement: document.querySelector('#address-complement').value.trim(),
+            neighborhood: document.querySelector('#address-neighborhood').value.trim(),
+            city: document.querySelector('#address-city').value.trim(),
+            state: document.querySelector('#address-state').value.trim(),
+            country: 'Brasil',
+            default_address: true
+          }
+        })
+      });
+      await refreshCustomer();
+      setAddressMessage('Endereço salvo como principal.', 'success');
+      switchTab('overview');
+    } catch (error) {
+      setAddressMessage(error.message, 'error');
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+
+  document.querySelector('#profile-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = document.querySelector('#profile-submit');
+    const password = document.querySelector('#profile-password').value;
+    const customer = {
+      name: document.querySelector('#profile-name').value.trim(),
+      email: document.querySelector('#profile-email').value.trim(),
+      phone: document.querySelector('#profile-phone').value.trim()
+    };
+
+    if (password) {
+      customer.password = password;
+      customer.password_confirmation = password;
+    }
+
+    setProfileMessage('Salvando dados...');
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      await apiRequest('/me', {
+        method: 'PATCH',
+        body: JSON.stringify({ customer })
+      });
+      await refreshCustomer();
+      setProfileMessage('Dados atualizados.', 'success');
+      switchTab('overview');
+    } catch (error) {
+      setProfileMessage(error.message, 'error');
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+
+  document.querySelectorAll('[data-tab]').forEach((button) => {
+    button.addEventListener('click', () => switchTab(button.dataset.tab));
+  });
+
+  document.querySelector('#reload-products')?.addEventListener('click', loadProducts);
+  document.querySelector('#reload-orders')?.addEventListener('click', loadOrders);
+  document.querySelector('#logout-button')?.addEventListener('click', () => {
+    authStore.clear();
+    showLogin();
+  });
+
+  applyEntryState();
+  loadCustomer();
+</script>
+</body>
+</html>

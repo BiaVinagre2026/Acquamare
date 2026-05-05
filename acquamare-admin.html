@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | Acquamare</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+  :root {
+    --ink: #0e2a3a;
+    --ink-soft: rgba(14,42,58,0.72);
+    --cream: #f4ebd9;
+    --cream-2: #efe1bd;
+    --white: #fffaf0;
+    --coral: #c95f3d;
+    --line: rgba(14,42,58,0.14);
+    --sans: Inter, system-ui, sans-serif;
+    --display: "Instrument Serif", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; background: var(--cream); color: var(--ink); font-family: var(--sans); }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; }
+  button { border: 0; cursor: pointer; }
+  .topbar {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px clamp(20px, 4vw, 54px);
+    background: #050505;
+    color: var(--cream);
+  }
+  .brand { font-size: 14px; letter-spacing: 0.26em; text-transform: uppercase; }
+  .topbar nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 70px); }
+  .sidebar { padding: 32px 26px; border-right: 1px solid var(--line); background: var(--cream-2); }
+  .eyebrow { margin-bottom: 12px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; }
+  h1, h2 { font-family: var(--display); font-weight: 300; line-height: 0.95; }
+  h1 { margin-bottom: 14px; font-size: 52px; }
+  h2 { margin-bottom: 18px; font-size: clamp(40px, 5vw, 64px); }
+  .sidebar p { color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+  .tabs { display: grid; gap: 8px; margin-top: 28px; }
+  .tab-btn, .btn {
+    min-height: 42px;
+    border-radius: 6px;
+    padding: 0 14px;
+    border: 1px solid rgba(14,42,58,0.14);
+    color: var(--ink);
+    background: rgba(255,250,240,0.58);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .tab-btn { text-align: left; }
+  .tab-btn.is-active, .btn-primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .content { padding: clamp(22px, 4vw, 50px); }
+  .login-panel, .card, .row-card { border: 1px solid var(--line); border-radius: 8px; background: rgba(255,250,240,0.72); }
+  .login-panel { max-width: 520px; padding: 32px; }
+  .lead { margin-bottom: 24px; color: var(--ink-soft); line-height: 1.6; }
+  .form-grid { display: grid; gap: 14px; }
+  .field label { display: block; margin-bottom: 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid rgba(14,42,58,0.18);
+    border-radius: 6px;
+    padding: 0 12px;
+    background: rgba(255,255,255,0.68);
+    color: var(--ink);
+  }
+  .field textarea { min-height: 82px; padding-top: 10px; resize: vertical; }
+  .message { min-height: 22px; margin-top: 8px; color: var(--ink-soft); font-size: 14px; }
+  .message.is-error { color: var(--coral); }
+  .message.is-success { color: var(--ink); }
+  .admin-app { display: none; }
+  .admin-app.is-open { display: block; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .card { padding: 18px; }
+  .card strong { display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .card span { font-family: var(--display); font-size: 36px; }
+  .toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .list { display: grid; gap: 12px; }
+  .row-card { padding: 18px; }
+  .product-form { display: grid; grid-template-columns: 1.2fr 120px 90px 90px auto; gap: 12px; align-items: end; }
+  .product-title { display: grid; gap: 8px; }
+  .variant-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 8px; }
+  .variant-box { padding: 10px; border: 1px solid rgba(14,42,58,0.12); border-radius: 6px; background: rgba(244,235,217,0.46); }
+  .variant-box span { display: block; margin-bottom: 8px; font-size: 12px; color: var(--ink-soft); }
+  .order-row { display: grid; grid-template-columns: 1fr 140px 150px auto; gap: 12px; align-items: end; }
+  .order-meta strong { display: block; margin-bottom: 6px; }
+  .order-meta span { display: block; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+  [hidden] { display: none !important; }
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .product-form, .order-row { grid-template-columns: 1fr; }
+    .variant-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="http://localhost:3010/" class="brand">ACQUAMARE Admin</a>
+  <nav>
+    <a href="http://localhost:3010/">Loja</a>
+    <a href="http://localhost:3200/">Minha conta</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Gestão</div>
+    <h1>Admin.</h1>
+    <p>Pedidos, catálogo e operação inicial da loja Acquamare.</p>
+    <div class="tabs" id="tabs" hidden>
+      <button type="button" class="tab-btn is-active" data-tab="dashboard">Resumo</button>
+      <button type="button" class="tab-btn" data-tab="orders">Pedidos</button>
+      <button type="button" class="tab-btn" data-tab="products">Produtos</button>
+      <button type="button" class="tab-btn" id="logout-button">Sair</button>
+    </div>
+  </aside>
+
+  <section class="content">
+    <section class="login-panel" id="login-panel">
+      <div class="eyebrow">Acesso interno</div>
+      <h2>Login admin.</h2>
+      <p class="lead">Entre com a conta administrativa para operar pedidos e catálogo.</p>
+      <form class="form-grid" id="login-form">
+        <div class="field">
+          <label for="admin-email">E-mail</label>
+          <input id="admin-email" type="email" value="admin@acquamare.local" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="admin-password">Senha</label>
+          <input id="admin-password" type="password" placeholder="Senha admin" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-submit">Entrar</button>
+        <div class="message" id="login-message" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="admin-app" id="admin-app">
+      <section data-view="dashboard">
+        <div class="toolbar">
+          <div>
+            <div class="eyebrow">Resumo</div>
+            <h2 id="welcome-title">Operação.</h2>
+          </div>
+          <button type="button" class="btn" id="reload-dashboard">Atualizar</button>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+      </section>
+
+      <section data-view="orders" hidden>
+        <div class="toolbar">
+          <div>
+            <div class="eyebrow">Pedidos</div>
+            <h2>Compras da loja.</h2>
+          </div>
+          <button type="button" class="btn" id="reload-orders">Atualizar</button>
+        </div>
+        <div class="list" id="orders-list"></div>
+      </section>
+
+      <section data-view="products" hidden>
+        <div class="toolbar">
+          <div>
+            <div class="eyebrow">Catálogo</div>
+            <h2>Produtos.</h2>
+          </div>
+          <button type="button" class="btn" id="reload-products">Atualizar</button>
+        </div>
+        <div class="list" id="products-list"></div>
+      </section>
+    </section>
+  </section>
+</main>
+
+<script>
+  const API_BASE_URL = 'http://localhost:3010/api/v1';
+  const statusOptions = ['pending', 'paid', 'preparing', 'shipped', 'delivered', 'canceled'];
+  const paymentStatusOptions = ['waiting', 'authorized', 'captured', 'refused', 'refunded'];
+
+  const adminStore = {
+    get token() {
+      return localStorage.getItem('acquamare_admin_token');
+    },
+    setSession(token, admin) {
+      localStorage.setItem('acquamare_admin_token', token);
+      localStorage.setItem('acquamare_admin', JSON.stringify(admin));
+    },
+    clear() {
+      localStorage.removeItem('acquamare_admin_token');
+      localStorage.removeItem('acquamare_admin');
+    }
+  };
+
+  function moneyFromCents(cents) {
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL',
+      maximumFractionDigits: 0
+    }).format(Number(cents || 0) / 100);
+  }
+
+  function setLoginMessage(text, type = '') {
+    const message = document.querySelector('#login-message');
+    if (!message) return;
+    message.textContent = text;
+    message.classList.toggle('is-error', type === 'error');
+    message.classList.toggle('is-success', type === 'success');
+  }
+
+  async function apiRequest(path, options = {}) {
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    };
+    if (adminStore.token) headers.Authorization = `Bearer ${adminStore.token}`;
+    const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || 'Nao foi possivel concluir a operacao');
+    return payload;
+  }
+
+  function showLogin() {
+    document.querySelector('#login-panel').hidden = false;
+    document.querySelector('#admin-app').classList.remove('is-open');
+    document.querySelector('#tabs').hidden = true;
+  }
+
+  function showAdmin(admin) {
+    document.querySelector('#login-panel').hidden = true;
+    document.querySelector('#admin-app').classList.add('is-open');
+    document.querySelector('#tabs').hidden = false;
+    document.querySelector('#welcome-title').textContent = `Operação, ${String(admin.name || 'admin').split(' ')[0]}.`;
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('[data-view]').forEach((view) => view.hidden = view.dataset.view !== tab);
+    document.querySelectorAll('[data-tab]').forEach((button) => button.classList.toggle('is-active', button.dataset.tab === tab));
+  }
+
+  function optionList(values, selected) {
+    return values.map((value) => `<option value="${value}" ${value === selected ? 'selected' : ''}>${value}</option>`).join('');
+  }
+
+  async function loadSession() {
+    if (!adminStore.token) return showLogin();
+    try {
+      const payload = await apiRequest('/admin/me');
+      showAdmin(payload.data);
+      await Promise.all([loadDashboard(), loadOrders(), loadProducts()]);
+    } catch {
+      adminStore.clear();
+      showLogin();
+    }
+  }
+
+  async function loadDashboard() {
+    const grid = document.querySelector('#stats-grid');
+    grid.innerHTML = '<div class="card">Carregando...</div>';
+    const payload = await apiRequest('/admin/dashboard');
+    const data = payload.data;
+    grid.innerHTML = `
+      <div class="card"><strong>Produtos ativos</strong><span>${data.active_products_count}</span></div>
+      <div class="card"><strong>Pedidos</strong><span>${data.orders_count}</span></div>
+      <div class="card"><strong>Pendentes</strong><span>${data.pending_orders_count}</span></div>
+      <div class="card"><strong>Receita</strong><span>${moneyFromCents(data.revenue_cents)}</span></div>
+    `;
+  }
+
+  async function loadOrders() {
+    const list = document.querySelector('#orders-list');
+    list.innerHTML = '<div class="row-card">Carregando pedidos...</div>';
+    const payload = await apiRequest('/admin/orders');
+    const orders = payload.data || [];
+    list.innerHTML = orders.length ? orders.map((order) => `
+      <article class="row-card">
+        <form class="order-row" data-order-id="${order.id}">
+          <div class="order-meta">
+            <strong>${order.number}</strong>
+            <span>${order.customer?.name || 'Cliente'} · ${order.customer?.email || '-'}</span>
+            <span>${order.items.length} item(ns) · ${moneyFromCents(order.total_cents)}</span>
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select name="status">${optionList(statusOptions, order.status)}</select>
+          </div>
+          <div class="field">
+            <label>Pagamento</label>
+            <select name="payment_status">${optionList(paymentStatusOptions, order.payment_status)}</select>
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </form>
+      </article>
+    `).join('') : '<div class="row-card">Nenhum pedido encontrado.</div>';
+  }
+
+  async function loadProducts() {
+    const list = document.querySelector('#products-list');
+    list.innerHTML = '<div class="row-card">Carregando produtos...</div>';
+    const payload = await apiRequest('/admin/products');
+    const products = payload.data || [];
+    list.innerHTML = products.map((product) => `
+      <article class="row-card">
+        <form class="product-form" data-product-id="${product.id}">
+          <div class="product-title">
+            <div class="field">
+              <label>Nome</label>
+              <input name="name" value="${product.name}">
+            </div>
+            <div class="field">
+              <label>Descrição</label>
+              <textarea name="description">${product.description || ''}</textarea>
+            </div>
+          </div>
+          <div class="field">
+            <label>Preço centavos</label>
+            <input name="price_cents" type="number" min="0" value="${product.price_cents}">
+          </div>
+          <div class="field">
+            <label>Destaque</label>
+            <select name="featured">
+              <option value="true" ${product.featured ? 'selected' : ''}>sim</option>
+              <option value="false" ${!product.featured ? 'selected' : ''}>não</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ativo</label>
+            <select name="active">
+              <option value="true" ${product.active !== false ? 'selected' : ''}>sim</option>
+              <option value="false" ${product.active === false ? 'selected' : ''}>não</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+          <div class="variant-grid">
+            ${(product.variants || []).map((variant) => `
+              <div class="variant-box" data-variant-id="${variant.id}">
+                <span>${variant.sku} · ${variant.size || '-'} · ${variant.color || '-'}</span>
+                <div class="field">
+                  <label>Estoque</label>
+                  <input data-variant-stock type="number" min="0" value="${variant.stock}">
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </form>
+      </article>
+    `).join('');
+  }
+
+  async function updateOrder(form) {
+    const id = form.dataset.orderId;
+    await apiRequest(`/admin/orders/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        order: {
+          status: form.status.value,
+          payment_status: form.payment_status.value
+        }
+      })
+    });
+    await Promise.all([loadDashboard(), loadOrders()]);
+  }
+
+  async function updateProduct(form) {
+    const id = form.dataset.productId;
+    const variants = Array.from(form.querySelectorAll('[data-variant-id]')).map((box) => ({
+      id: box.dataset.variantId,
+      stock: box.querySelector('[data-variant-stock]').value
+    }));
+    await apiRequest(`/admin/products/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        product: {
+          name: form.name.value.trim(),
+          description: form.description.value.trim(),
+          price_cents: form.price_cents.value,
+          featured: form.featured.value === 'true',
+          active: form.active.value === 'true'
+        },
+        variants
+      })
+    });
+    await Promise.all([loadDashboard(), loadProducts()]);
+  }
+
+  document.querySelector('#login-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = document.querySelector('#login-submit');
+    const email = document.querySelector('#admin-email').value.trim();
+    const password = document.querySelector('#admin-password').value;
+    setLoginMessage('Entrando...');
+    submitButton.disabled = true;
+    try {
+      const payload = await apiRequest('/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password })
+      });
+      adminStore.setSession(payload.token, payload.data);
+      setLoginMessage('', 'success');
+      showAdmin(payload.data);
+      await Promise.all([loadDashboard(), loadOrders(), loadProducts()]);
+    } catch (error) {
+      setLoginMessage(error.message, 'error');
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+
+  document.querySelectorAll('[data-tab]').forEach((button) => button.addEventListener('click', () => switchTab(button.dataset.tab)));
+  document.querySelector('#reload-dashboard')?.addEventListener('click', loadDashboard);
+  document.querySelector('#reload-orders')?.addEventListener('click', loadOrders);
+  document.querySelector('#reload-products')?.addEventListener('click', loadProducts);
+  document.querySelector('#logout-button')?.addEventListener('click', () => {
+    adminStore.clear();
+    showLogin();
+  });
+  document.addEventListener('submit', async (event) => {
+    const orderForm = event.target.closest('[data-order-id]');
+    const productForm = event.target.closest('[data-product-id]');
+    if (!orderForm && !productForm) return;
+    event.preventDefault();
+    try {
+      if (orderForm) await updateOrder(orderForm);
+      if (productForm) await updateProduct(productForm);
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+
+  loadSession();
+</script>
+</body>
+</html>

@@ -21,7 +21,13 @@ module AcquamareApi
 
     config.middleware.insert_before 0, Rack::Cors do
       allow do
-        origins ENV.fetch("FRONTEND_URL", "http://localhost:5173"), "http://127.0.0.1:5173"
+        origins ENV.fetch("FRONTEND_URL", "http://localhost:3100"),
+                "http://localhost:3200",
+                "http://localhost:3300",
+                "http://127.0.0.1:3100",
+                "http://127.0.0.1:3200",
+                "http://127.0.0.1:3300",
+                "http://127.0.0.1:5173"
         resource "*",
                  headers: :any,
                  methods: %i[get post put patch delete options head],

@@ -34,6 +34,34 @@ class ApplicationController < ActionController::API
     render json: { error: "Login obrigatório" }, status: :unauthorized
   end
 
+  def current_admin
+    return @current_admin if defined?(@current_admin)
+
+    @current_admin = begin
+      token = request.headers["Authorization"].to_s.remove("Bearer ").presence
+      if token.blank?
+        nil
+      else
+        payload = Rails.application.message_verifier(:admin_auth).verify(token)
+        issued_at = Time.zone.parse(payload.fetch("issued_at"))
+
+        if issued_at < TOKEN_MAX_AGE.ago
+          nil
+        else
+          AdminUser.active.find(payload.fetch("admin_id"))
+        end
+      end
+    rescue ActiveSupport::MessageVerifier::InvalidSignature, KeyError, ActiveRecord::RecordNotFound
+      nil
+    end
+  end
+
+  def require_admin!
+    return if current_admin
+
+    render json: { error: "Login admin obrigatório" }, status: :unauthorized
+  end
+
   def customer_token(customer)
     Rails.application.message_verifier(:customer_auth).generate(
       {

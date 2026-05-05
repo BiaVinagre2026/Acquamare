@@ -12,8 +12,13 @@ Rails.application.routes.draw do
       post "register", to: "registrations#create"
       post "login", to: "sessions#create"
       get "me", to: "me#show"
+      patch "me", to: "me#update"
       namespace :admin do
         post "login", to: "sessions#create"
+        get "me", to: "me#show"
+        get "dashboard", to: "dashboard#show"
+        resources :products, only: %i[index update]
+        resources :orders, only: %i[index show update]
       end
       resources :addresses, controller: :customer_addresses, only: %i[index show create update destroy]
 

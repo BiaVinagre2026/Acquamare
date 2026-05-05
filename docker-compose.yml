@@ -72,6 +72,30 @@ services:
     depends_on:
       - backend
 
+  conta:
+    image: node:22-alpine
+    working_dir: /app
+    command: >
+      node -e "const http=require('http'),fs=require('fs'); const html=fs.readFileSync('/app/acquamare-conta.html'); http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}); res.end(html);}).listen(3200,'0.0.0.0');"
+    ports:
+      - "3200:3200"
+    volumes:
+      - ./acquamare-conta.html:/app/acquamare-conta.html:ro
+    depends_on:
+      - backend
+
+  admin:
+    image: node:22-alpine
+    working_dir: /app
+    command: >
+      node -e "const http=require('http'),fs=require('fs'); const html=fs.readFileSync('/app/acquamare-admin.html'); http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}); res.end(html);}).listen(3300,'0.0.0.0');"
+    ports:
+      - "3300:3300"
+    volumes:
+      - ./acquamare-admin.html:/app/acquamare-admin.html:ro
+    depends_on:
+      - backend
+
 volumes:
   postgres_data:
   redis_data:
