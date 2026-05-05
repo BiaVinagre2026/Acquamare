@@ -7,6 +7,7 @@
 - Usar o site estatico `acquamare-site.html` como fonte principal de requisitos.
 - Servir o site visual em `http://localhost:3010/`.
 - Manter API em `http://localhost:3010/api/v1`.
+- Evitar expor porta local separada para o frontend da Acquamare; o fluxo local deve concentrar visualizacao e API em `3010`.
 
 ## Requisitos Confirmados
 
@@ -19,6 +20,7 @@
 
 - API Rails API-only com Postgres e Redis.
 - Frontend estatico servido pela porta `3010`.
+- Docker Compose ajustado para nao expor Vite em `5173` no fluxo local padrao.
 - Categorias ajustadas conforme o site:
   - Biquinis
   - Maios & Bodies

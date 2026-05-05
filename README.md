@@ -21,9 +21,11 @@ docker compose exec backend rails db:prepare
 Serviços:
 
 - API: `http://localhost:3010/api/v1`
-- Frontend: `http://localhost:5173`
+- Site visual: `http://localhost:3010/`
 - Postgres: `localhost:5433`
 - Redis: `localhost:6380`
+
+O fluxo local padrao serve o site estatico pelo Rails na porta `3010`, evitando conflito com portas de frontend de outros projetos. O app Vite em `frontend/` fica reservado para deploy ou desenvolvimento isolado e pode ser iniciado com o profile `vite` quando necessario.
 
 ## Deploy
 
